@@ -101,7 +101,7 @@ def test_parse_blocks_reads_daily_dates_as_days():
 
 
 def test_the_sample_end_cuts_monthly_daily_and_annual_blocks(monkeypatch):
-    # added 6 November 2026 with constants.EXT_SAMPLE_END: a later vintage's extra months are dropped at load time
+    # constants.EXT_SAMPLE_END: a later vintage's extra months are dropped at load time
     monkeypatch.setattr(C, "EXT_SAMPLE_END", "2026-08")
     monthly = pd.DataFrame({"a": range(5)}, index=pd.period_range("2026-05", periods=5, freq="M"))
     daily = pd.DataFrame({"a": range(70)}, index=pd.period_range("2026-07-20", periods=70, freq="D"))

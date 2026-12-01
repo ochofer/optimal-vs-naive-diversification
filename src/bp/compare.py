@@ -1,6 +1,6 @@
 """
-Replicated numbers beside published ones, with the pre-committed band
-applied where one exists.
+Replicated numbers beside published ones, with the band applied where one
+exists.
 
 Every table has one row per (rule, dataset): the replicated value, DGU's
 value from src/bp/dgu_published.py, the difference, and a verdict column.

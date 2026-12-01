@@ -52,7 +52,7 @@ def test_simulated_market_moments_and_shared_factor_path():
 
 
 def test_normal_market_unchanged_by_the_fat_tail_option():
-    # values recorded from the simulator before the dof option was added (seed 20260910, N = 10)
+    # the normal market's values (seed 20260910, N = 10), which the fat-tail option leaves unchanged when it is off
     m = SIM.build_market(10)
     assert m.dof is None
     np.testing.assert_allclose(m.returns[0, :3], [0.00838968, 0.07585716, -0.00336966], atol=1e-8)

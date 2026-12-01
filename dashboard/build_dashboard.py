@@ -312,11 +312,9 @@ P["ti_rratio2_lo"], P["ti_rratio2_hi"] = plain(rxp["realised multiple of the til
 P["ti_rx_frac"] = rng(rxp["realised over forecast"], 2)
 P["ti_rx_index"] = plain(ti_rx.loc["tilted index", "realised over forecast"], 1)
 P["ti_rx_epb"] = plain(ti_rx.loc["tilted index", "realised exposure per bp"], 6)
-rx_up = (ti_rx.loc["tilted index", "realised exposure per bp"] - rxp["lower"]) / ti_rx.loc["tilted index", "realised exposure per bp"]   # the largest multiple each interval leaves open
-rx_dn = (ti_rx.loc["tilted index", "realised exposure per bp"] - rxp["upper"]) / ti_rx.loc["tilted index", "realised exposure per bp"]   # the smallest multiple each interval leaves open
-P["ti_rx_up_lo"], P["ti_rx_up_hi"] = plain(rx_up.min(), 1), plain(rx_up.max(), 1)
-P["ti_rx_dn_lo"], P["ti_rx_dn_hi"] = plain(rx_dn.min(), 1), plain(rx_dn.max(), 1)
-assert (rx_up > 2).all() and (rx_dn < 1).all()   # the text: the intervals rule out neither a multiple below 1 nor one above 2
+own = pd.read_csv(os.path.join(REPO, R + f"tilted_index_realised_exposure_interval_{V}.csv")).iloc[0]   # read for this check alone; no figure of it is on the page
+assert abs(own["realised exposure per bp"] - ti_rx.loc["tilted index", "realised exposure per bp"]) < 1e-9
+assert own["lower"] < 0 < own["upper"] and own["p-value"] >= 0.05   # the text: the tilted index's own realised exposure per basis point is not statistically significant
 assert all(row["exposure per bp of realised TE"] > TI["naive"]["epb"] for _, row in ti_bud.iterrows())
 P["build_date"] = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Amsterdam")).strftime("%-d %B %Y")
 

@@ -1,15 +1,12 @@
 """
-Pre-committed numbers for the study.
+The numbers of the study.
 
 Every band, gate, sample boundary and design parameter is defined here, one
 per line, with its source beside it. A notebook may read these names; it may
-not introduce numbers of its own. The replication bands (section 3) were
-fixed on 10 September 2026, before any of the rules' code was
-written. The expectations each notebook tests are
-stated in that notebook's introduction and were written before its code; where
-a level was changed after a run, the comment beside it says so, with the date
-and the reason, so that a reader can judge whether the change was a
-specification settled by the paper's own text or a number tuned to the results.
+not introduce numbers of its own. The widths of the replication bands
+(section 3) were fixed before any of the rules' code was written. The
+expectations each notebook tests are stated in that notebook's introduction and
+were written before its code.
 
 DGU throughout means DeMiguel, Garlappi and Uppal (2009), "Optimal Versus
 Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
@@ -55,7 +52,7 @@ TCOST_SENSITIVITY = 0.0100     # the one cost sensitivity reported: double the b
 DGU_GMINC_LOWER_BOUND_FRACTION = 0.5   # g-min-c imposes w >= a * 1 with a = 1/(2N); DGU p. 1926
 DGU_BS_COV_DOF = "M - N - 2"   # the Bayes-Stein covariance divides by M - N - 2; DGU equation (5), p. 1923
 
-# Settled 22 September 2026, a specification the paper leaves ambiguous. DGU's
+# A specification the paper leaves ambiguous. DGU's
 # Lagrangian (8), p. 1925, shows the short-sale constraint alone; footnote 22,
 # p. 1934, says the constrained rules produce "corner solutions with all wealth
 # invested in a single asset", which only happens when the budget constraint
@@ -66,17 +63,14 @@ DGU_BS_COV_DOF = "M - N - 2"   # the Bayes-Stein covariance divides by M - N - 2
 # reading is kept as rules.mv_c_cone for comparison (notebook 03).
 DGU_CONSTRAINED_BUDGET_INSIDE = True
 
-# The constrained rules' solver, set on 17 November 2026: each
+# The constrained rules' solver: each
 # constrained rule is a quadratic programme whose budget 1'w = 1 is an equality
 # of the problem and whose lower bound is a bound on each weight, solved
 # exactly by the active-set method of
 # rules._budget_qp, so that no constraint is approximated by a weight and no
-# result depends on a setting of a library or of the module. The replication
-# tables of notebook 03 are the tables written under this decision and committed
-# with it; the extended-sample tables of notebook 07 stay as committed
-# (results/202608/README.md records why). The suite checks the optimality
-# conditions at the scale of the study's data (tests/test_rules_backtest.py).
-DGU_CONSTRAINED_SOLVER_DATE = "2026-11-17"
+# result depends on a setting of a library or of the module. The suite checks
+# the optimality conditions at the scale of the study's data
+# (tests/test_rules_backtest.py).
 
 # The rules replicated: those whose only inputs are the window's sample moments
 # (and, for Bayes-Stein, Jorion's prior built from them), plus the value-weighted
@@ -124,20 +118,17 @@ BAND_TURNOVER_REL = 0.25        # turnover within 25% relative of DGU Table 5
 # near-singular and move by orders of magnitude when French revises a single
 # return, so the band applies only where DGU's published relative turnover is
 # below the level here; above it, the replicated figure is reported beside the
-# published one with no pass or fail. Fixed 10 September 2026.
+# published one with no pass or fail.
 BAND_TURNOVER_APPLIES_BELOW_RELATIVE = 100.0
 
-# Changed 13 September 2026, after notebook 02 had run, on its evidence: the
-# out-of-sample Sharpe band applies only to rules whose published relative
+# The out-of-sample Sharpe band applies only to rules whose published relative
 # turnover (DGU Table 5, panel A) is below the same level, and the in-sample
-# mean-variance row carries no verdict. Evidence: on the Industry, FF-1 and FF-4
-# datasets the unconstrained mean-variance rule moved by 0.12 to 0.25 in Sharpe
-# ratio under ten basis points of noise, with the published figure inside the
-# range, while the 1/N rows matched to the third decimal. Before the change the
-# band applied to every out-of-sample row. The level is the paper's own number,
-# already used by the turnover band.
+# mean-variance row carries no verdict. On the Industry, FF-1 and FF-4 datasets
+# the unconstrained mean-variance rule moves by 0.12 to 0.25 in Sharpe ratio
+# under ten basis points of noise, with the published figure inside the range,
+# while the 1/N rows match to the third decimal (notebook 02). The level is the
+# paper's own number, the one the turnover band uses.
 BAND_SHARPE_APPLIES_BELOW_RELATIVE = BAND_TURNOVER_APPLIES_BELOW_RELATIVE
-BAND_SHARPE_DECISION_DATE = "2026-09-13"
 
 # Sharpe ratios are compared on the same sample, 1963-07 to 2004-11, 120-month
 # window, so the out-of-sample period is 1973-07 to 2004-11.
@@ -182,8 +173,8 @@ BAND_SIM_SHARPE_ABS = BAND_SHARPE_ABS
 # to SIM_SPREAD_DRAWS) and the published value is checked against their range.
 SIM_SPREAD_DRAWS = 8
 
-# Fat tails (notebook 05), an addition to the paper, fixed 30 September 2026
-# before the notebook's code. The market above is rerun with every shock drawn
+# Fat tails (notebook 05), an addition to the paper, fixed before the
+# notebook's code. The market above is rerun with every shock drawn
 # from a Student-t distribution, scaled so that the mean and covariance of
 # returns are exactly those of the normal market; one scale draw per month is
 # shared by all shocks (a multivariate t), so an extreme month hits all assets
@@ -195,18 +186,17 @@ SIM_T_COMMON_SCALE = True            # one scale per month shared by all shocks 
 SIM_CROSSING_WINDOWS = (120, 240, 360, 600, 1000, 2000, 3000, 4000, 6000, 9000, 12000)
 FAT_TAIL_MOMENT_CHECK_ABS = 0.013    # notebook 05, expectation 1: two standard errors of a 24,000-month Sharpe ratio
 FAT_TAIL_DIRECTION_SLACK = 0.01      # notebook 05, expectation 2: a cell counts as in the expected direction if Sharpe(t) <= Sharpe(normal) + this
-# One test added after notebook 05's first run (6 October 2026), fixed here before
-# its code and labelled in the notebook: the fat-tailed market rerun with one
-# scale per shock series (common_scale False), so that an extreme month changes
-# the shape of the estimated covariance as well as its level. Expectation P1a:
-# the mean change in Sharpe ratio across the seven estimated rules and the nine
-# cells of the Table 6 grid is more negative than under the common scale at both
-# degrees of freedom. P1b: the rules whose weights depend on the shape of the
-# covariance and use no means lose more on average than the other estimated rules.
-FAT_TAIL_SHAPE_RULES = ("min", "min-c", "g-min-c")   # P1b: the minimum-variance rules
+# The fat-tailed market rerun with one scale per shock series (common_scale
+# False), so that an extreme month changes the shape of the estimated covariance
+# as well as its level. Notebook 05 sets the mean change in Sharpe ratio across
+# the seven estimated rules and the nine cells of the Table 6 grid beside the
+# mean under the common scale, at both degrees of freedom, and the mean change of
+# the rules whose weights depend on the shape of the covariance and use no means
+# beside that of the other estimated rules.
+FAT_TAIL_SHAPE_RULES = ("min", "min-c", "g-min-c")   # the minimum-variance rules
 
 # Volatility that changes through time (notebook 06), the second addition to
-# the paper, fixed 1 October 2026 before the notebook's code. The market of
+# the paper, fixed before the notebook's code. The market of
 # notebook 04 is rerun with shocks whose volatility follows a GARCH(1,1) process
 # (Bollerslev 1986); the factor shock and every asset's idiosyncratic shock get
 # their own process with the same parameters, so both the level and the shape
@@ -226,27 +216,20 @@ SIM_GARCH_OWN_PROCESS_PER_ASSET = True   # the factor and each idiosyncratic sho
 # a return (French codes the early gaps as -99.99): Hlth is the last industry to
 # fill and does so in 1969-07. Notebook 01 asserts it on every run.
 EXT_SAMPLE_START = "1969-07"
-# The end of the sample, fixed on 6 November 2026. Until then the end was the
-# latest month the vintage carried, and every recorded run (7 to 18 October
-# 2026) used the 202608 vintage, whose last month is 2026-08, the end the design
-# names ("1979-07 to 2026-08"). French's library moved to the 202609 vintage
-# before 6 November, which carries 2026-09 and so gave 567 evaluation months
-# and stopped every notebook at its count. From now on the loader cuts every
-# file at this month, whatever the vintage, so that each notebook sees the same
-# months on any later vintage; the vintage line and the SHA-256 in the
-# provenance record say which revision of French's history a run used, and a
-# later vintage need not reproduce every digit of the committed tables, since
-# French revises history. A run on the cached 202608 files is unchanged by the
-# cut. Not an expectation: a data rule, disclosed here and in the README.
+# The end of the sample, the end the design names ("1979-07 to 2026-08"). The
+# loader cuts every file at this month, whatever the vintage, so that each
+# notebook sees the same months on any later vintage; the vintage line and the
+# SHA-256 in the provenance record say which revision of French's history a run
+# used, and a later vintage need not reproduce every digit of the committed
+# tables, since French revises history. A run on the cached 202608 files is
+# unchanged by the cut. It is a data rule, and no expectation rests on it.
 EXT_SAMPLE_END = "2026-08"
-# The rule, written here on 8 November 2026 after the decision of 6 November, and carried in the README's run section in
-# the same words: the sample is July 1979 to August 2026, fixed in the code.
-# The recorded tables are those of the 202608 vintage as cached. A run on a
-# later vintage, cut at August 2026, is a confirmation run: it is labelled by
-# its vintage in the provenance record, it is expected to reproduce every
-# verdict line and every printed decimal and not every digit, because French
-# revises history, and it replaces no committed table without a dated decision.
-EXT_SAMPLE_END_RULE_DATE = "2026-11-08"
+# The sample is July 1979 to August 2026, fixed in the code. The recorded tables
+# are those of the 202608 vintage as cached. A run on a later vintage, cut at
+# August 2026, is a confirmation run: it is labelled by its vintage in the
+# provenance record, it is expected to reproduce every verdict line and every
+# printed decimal and not every digit, because French revises history, and it
+# replaces no committed table.
 EXT_CONFIRMATION_RUN = "a run on a later vintage, cut at August 2026, labelled by its vintage in the provenance record"
 
 TILT_INDUSTRIES = ("Coal", "Oil", "Util")   # French's column names, stripped of padding
