@@ -29,8 +29,8 @@ The six tables in `source/` are copied unchanged from the repository risk-models
 | `rolling_evaluation` | `notebooks/05_rolling_evaluation.ipynb` | For every path of the mandate study: realised and forecast tracking error, bias statistic, active return, turnover, holdings and cost |
 | `active_returns` | `notebooks/05_rolling_evaluation.ipynb` | Each path's monthly active return |
 | `attribution_summary` | `notebooks/06_factor_attribution.ipynb` | Each path's mean active exposures and the six factor contributions with their standard errors, the residual and the factor share |
-| `factor_objective_evaluation` | `notebooks/12_factor_objective_evaluation.ipynb` | For each of the nineteen paths with a factor tilt: realised and forecast tracking error, active return, turnover, cost, the four targeted exposures and the exposure per basis point of realised tracking error |
-| `factor_objective_monthly` | `notebooks/12_factor_objective_evaluation.ipynb` | Each of those paths month by month: forecast tracking error, active return, turnover, the factor tilt, the six exposures and the holdings |
+| `factor_objective_evaluation` | `notebooks/12_factor_objective_evaluation.ipynb` | For each of the nineteen paths under the factor tilt: realised and forecast tracking error, active return, turnover, cost, the four targeted exposures and the exposure per basis point of realised tracking error |
+| `factor_objective_monthly` | `notebooks/12_factor_objective_evaluation.ipynb` | Each of those paths month by month: forecast tracking error, active return, turnover, the forecast exposure, the six exposures and the holdings |
 | `factor_objective_attribution` | `notebooks/13_factor_objective_attribution.ipynb` | Each path's exposures, the six contributions with their standard errors, the residual, the factor share and the targeted total |
 
 ## The naive portfolios under the index mandate
@@ -40,7 +40,7 @@ Notebook 08 writes the tables of the naive industry tilt and notebook 09 those o
 | File | Notebook | What it holds |
 |---|---|---|
 | `naive_tilt_reproduction`, `tilted_index_reproduction` | 08, 09 | The optimised path of the sample covariance on three years of daily returns, rebuilt from the copied code: its realised tracking error beside the recorded one, the largest monthly differences, the tolerance of 0.1 basis point a year and whether it passes |
-| `naive_tilt_monthly`, `tilted_index_monthly` | 08, 09 | Each month: active return, one-way turnover, the benchmark's own turnover, largest active weight, effective number and number of industries held, the factor tilt, the six active exposures and the weight removed from the tilted and excluded industries; for the factor-tilted index also k, the limit that set it and the industry at which it binds |
+| `naive_tilt_monthly`, `tilted_index_monthly` | 08, 09 | Each month: active return, one-way turnover, the benchmark's own turnover, largest active weight, effective number and number of industries held, the forecast exposure, the six active exposures and the weight removed from the tilted and excluded industries; for the factor-tilted index also k, the limit that set it and the industry at which it binds |
 | `naive_tilt_weights`, `tilted_index_weights` | 08, 09 | The weight of each of the 49 industries each month |
 | `naive_tilt_measures`, `tilted_index_measures` | 08, 09 | Realised tracking error, active return before and after costs at 50 and 100 basis points, turnover, information ratios, realised beta, mean forecast exposure, forecast exposure per basis point of realised tracking error, mean exposures, months above the turnover cap and the turnover of the first and the largest month |
 | `naive_tilt_paired_tests` | 08 | The naive industry tilt's realised tracking error against each of the seven paths under the industry tilt alone: the difference with its standard error, interval, detectable difference, correlation, p-value and Holm-adjusted p-value of the paired test |

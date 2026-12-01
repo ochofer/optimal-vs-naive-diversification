@@ -263,7 +263,7 @@ def build():
          "Factor-tilted index minus optimised portfolio", "95% interval", "Holm p-value", "Realised exposure per bp", "Holm p-value, realised",
          "One-way turnover, % a month", "Active return, bp a year", "Net of 100 bp per unit of turnover, bp a year"], rows,
         "Each optimised portfolio comes from the companion study under the factor tilt, built with one of six covariance estimators or as the robust portfolio that uses five of them. The "
-        "forecast exposure is the factor tilt, the sum of the active exposures to value, profitability, investment and momentum "
+        "forecast exposure is the sum of the active exposures to value, profitability, investment and momentum "
         "computed with the betas of the three years before each month, and its mean is over the 566 months. The forecast exposure "
         "per basis point is the forecast exposure divided by the realised tracking error in basis points. The difference and its 95 per cent interval "
         "come from 2,000 circular block bootstrap resamples of the months in blocks of 12, the same months drawn for both "
