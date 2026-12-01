@@ -221,21 +221,21 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <div class="ch-top">
 <div>
 <div class="ch-kpis">
-<div class="ch-kpi"><div class="ch-kpi__label">Tracking error, naive tilt above the optimiser</div><div class="ch-kpi__value">{{nt_diff_lo0}} to {{nt_diff_hi0}}</div><div class="ch-kpi__ref">bp a year, against each of the seven optimised portfolios, each difference statistically significant at the 5 per cent level after Holm's correction</div></div>
-<div class="ch-kpi"><div class="ch-kpi__label">Forecast factor exposure per basis point, optimiser over tilted index</div><div class="ch-kpi__value">{{ti_ratio_lo}} to {{ti_ratio_hi}}</div><div class="ch-kpi__ref">times, at a budget of 100 bp a year, each difference statistically significant at the 5 per cent level after Holm's correction. Realised: {{ti_rratio_lo}} to {{ti_rratio_hi}} times, none statistically significant</div></div>
-<div class="ch-kpi"><div class="ch-kpi__label">One-way turnover, naive tilt</div><div class="ch-kpi__value">{{nt_turn}}</div><div class="ch-kpi__ref">per cent a month, against {{nt_paths_turn}} for the optimised portfolios. The tilted index trades {{ti_turn}} against {{ti_paths_turn}}</div></div>
+<div class="ch-kpi"><div class="ch-kpi__label">Tracking error, naive industry tilt above the optimiser</div><div class="ch-kpi__value">{{nt_diff_lo0}} to {{nt_diff_hi0}}</div><div class="ch-kpi__ref">bp a year, against each of the seven optimised portfolios, each difference statistically significant at the 5 per cent level after Holm's correction</div></div>
+<div class="ch-kpi"><div class="ch-kpi__label">Forecast factor exposure per basis point, optimiser over factor-tilted index</div><div class="ch-kpi__value">{{ti_ratio_lo}} to {{ti_ratio_hi}}</div><div class="ch-kpi__ref">times, at a risk budget of 100 bp a year, each difference statistically significant at the 5 per cent level after Holm's correction. Realised: {{ti_rratio_lo}} to {{ti_rratio_hi}} times, none statistically significant</div></div>
+<div class="ch-kpi"><div class="ch-kpi__label">One-way turnover, naive industry tilt</div><div class="ch-kpi__value">{{nt_turn}}</div><div class="ch-kpi__ref">per cent a month, against {{nt_paths_turn}} for the optimised portfolios. The factor-tilted index trades {{ti_turn}} against {{ti_paths_turn}}</div></div>
 <div class="ch-kpi"><div class="ch-kpi__label">Replication</div><div class="ch-kpi__value">{{gated_pass}} of {{gated_n}}</div><div class="ch-kpi__ref">Sharpe ratios tested within 0.03 of the published values, and all {{turn_n}} turnover figures of the portfolios that trade within 25 per cent</div></div>
 </div>
 <nav class="ch-map ch-map--summary" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#replication"><span class="ch-map__n">1</span><span class="ch-map__name">Replication</span><span class="ch-map__sub">The paper's Sharpe ratios and turnover, recomputed</span></a>
-<a class="ch-map__piece" href="#mandate"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive tilt</span></a>
-<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a tilted index</span></a>
+<a class="ch-map__piece" href="#mandate"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive industry tilt</span></a>
+<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a factor-tilted index</span></a>
 </nav>
 <ul class="kp">
-<li>With Coal, Oil and Utilities held at half their benchmark weight, the naive tilt realises {{nt_te}} basis points a year of tracking error and the seven optimised portfolios {{nt_paths_te}}. The naive tilt's is {{nt_diff_lo}} to {{nt_diff_hi}} basis points higher than each, each difference statistically significant at the 5 per cent level on a paired test after Holm's correction across the seven.</li>
-<li>Spending a budget of 100 basis points a year of forecast tracking error on value, profitability, investment and momentum, the optimiser's forecast factor exposure per basis point of realised tracking error is {{ti_paths_epb}}, the exposure its own estimates give, and the tilted index's {{ti_epb}}, at tracking errors of the same size. Each difference is statistically significant at the 5 per cent level after Holm's correction. Measured on the returns, the optimiser's realised exposure per basis point is {{ti_rratio2_lo}} to {{ti_rratio2_hi}} times the tilted index's, and no difference is statistically significant. The tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level, so the data put no useful bound on the multiple.</li>
-<li>Both naive portfolios earned more active return over the sample: before costs the naive tilt {{nt_gross}} basis points a year against {{nt_paths_gross}}, and the tilted index {{ti_gross}} against {{ti_paths_gross}}. On a paired test of the information ratios, no difference is statistically significant at the 5 per cent level after Holm's correction, before or after costs. The gap has two sources. The first is the spread between the other industries' return and that of the three tilted ones, which the naive tilt holds and the optimised portfolios partly hedge. The second, after costs, is the naive portfolios' lower turnover.</li>
-<li>The replication matches the paper: {{gated_pass}} of the {{gated_n}} Sharpe ratios tested are within 0.03 of the published values, and all {{turn_n}} turnover figures of the portfolios that trade are within 25 per cent. In the {{new_months}} months since the paper, no optimising rule's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test.</li>
+<li>With Coal, Oil and Utilities held at half their benchmark weight, the naive industry tilt realises {{nt_te}} basis points a year of tracking error and the seven optimised portfolios {{nt_paths_te}}. The naive industry tilt's is {{nt_diff_lo}} to {{nt_diff_hi}} basis points higher than each, each difference statistically significant at the 5 per cent level on a paired test after Holm's correction across the seven.</li>
+<li>Spending a risk budget of 100 basis points a year of forecast tracking error on value, profitability, investment and momentum, the optimiser's forecast factor exposure per basis point of realised tracking error is {{ti_paths_epb}}, the exposure its own estimates give, and the factor-tilted index's {{ti_epb}}, at tracking errors of the same size. Each difference is statistically significant at the 5 per cent level after Holm's correction. Measured on the returns, the optimiser's realised exposure per basis point is {{ti_rratio2_lo}} to {{ti_rratio2_hi}} times the factor-tilted index's, and no difference is statistically significant. The factor-tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level, so the data put no useful bound on the multiple.</li>
+<li>Both naive portfolios earned more active return over the sample: before costs the naive industry tilt {{nt_gross}} basis points a year against {{nt_paths_gross}}, and the factor-tilted index {{ti_gross}} against {{ti_paths_gross}}. On a paired test of the information ratios, no difference is statistically significant at the 5 per cent level after Holm's correction, before or after costs. The gap has two sources. The first is the spread between the other industries' return and that of the three tilted ones, which the naive industry tilt holds and the optimised portfolios partly hedge. The second, after costs, is the naive portfolios' lower turnover.</li>
+<li>The replication matches the paper: {{gated_pass}} of the {{gated_n}} Sharpe ratios tested are within 0.03 of the published values, and all {{turn_n}} turnover figures of the portfolios that trade are within 25 per cent. In the {{new_months}} months since the paper, no optimising strategy's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test.</li>
 </ul>
 </div>
 <aside class="ch-facts"><h3>Key facts</h3><dl>
@@ -243,10 +243,10 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <div class="ch-fact"><dt>Period</dt><dd>{{first_w}} to {{last_w}}, {{months}} months</dd></div>
 <div class="ch-fact"><dt>Universe</dt><dd>French's 49 value-weighted US industry portfolios</dd></div>
 <div class="ch-fact"><dt>Benchmark</dt><dd>The cap-weighted combination of the 49</dd></div>
-<div class="ch-fact"><dt>The tilt alone</dt><dd>Coal, Oil and Utilities at no more than half their benchmark weight, every other industry within 2 percentage points of its benchmark weight, long-only</dd></div>
-<div class="ch-fact"><dt>The factor objective</dt><dd>The same rules with tobacco and weapons excluded and a beta (sensitivity to the benchmark) of one, and a budget of 100 bp a year of forecast tracking error spent on value, profitability, investment and momentum</dd></div>
+<div class="ch-fact"><dt>The industry tilt alone</dt><dd>Coal, Oil and Utilities at no more than half their benchmark weight, every other industry within 2 percentage points of its benchmark weight, long-only</dd></div>
+<div class="ch-fact"><dt>The factor tilt</dt><dd>The same rules with tobacco and weapons excluded and a beta (sensitivity to the benchmark) of one, and a risk budget of 100 bp a year of forecast tracking error spent on value, profitability, investment and momentum</dd></div>
 <div class="ch-fact"><dt>Optimised portfolios</dt><dd>Seven: six each built with one covariance estimator (a method that turns a window of past returns into a table of variances and covariances), and a robust portfolio built from five of the six, from the companion study Which risk model for an index mandate?</dd></div>
-<div class="ch-fact"><dt>Naive portfolios</dt><dd>The naive tilt and the tilted index, with no risk model</dd></div>
+<div class="ch-fact"><dt>Naive portfolios</dt><dd>The naive industry tilt and the factor-tilted index, with no risk model</dd></div>
 <div class="ch-fact"><dt>Rebalancing</dt><dd>Monthly, from the previous month's weights after the month's returns</dd></div>
 <div class="ch-fact"><dt>Costs</dt><dd>Gross of fees, trading cost at 50 or 100 basis points per unit of one-way turnover where stated</dd></div>
 <div class="ch-fact"><dt>Replication</dt><dd>DeMiguel, Garlappi and Uppal (2009), four datasets, {{paper_lo_w}} to {{paper_hi_w}} out of sample, run forward to {{last_w}}</dd></div>
@@ -262,9 +262,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </div>
 
 <figure class="fig" data-key="f1" data-kind="figure" id="{{id:f1}}">
-<h2>Figure {{n:f1}} | Realised tracking error under the tilt alone, the naive tilt beside each optimised portfolio, {{first_w}} to {{last_w}}</h2>
-<p class="cap">Each optimised portfolio's realised tracking error (filled) beside the naive tilt's (hollow), in basis points a year, one row per optimised portfolio.</p>
-<p class="text">The naive tilt realises {{nt_te}} basis points a year in every row. The optimised portfolios realise {{nt_paths_te}}, so the optimiser lowers the tracking error by {{nt_diff_lo}} to {{nt_diff_hi}} basis points a year, the most with RiskMetrics and the least with the sample covariance of 120 monthly returns.</p>
+<h2>Figure {{n:f1}} | Realised tracking error under the industry tilt alone, the naive industry tilt beside each optimised portfolio, {{first_w}} to {{last_w}}</h2>
+<p class="cap">Each optimised portfolio's realised tracking error (filled) beside the naive industry tilt's (hollow), in basis points a year, one row per optimised portfolio.</p>
+<p class="text">The naive industry tilt realises {{nt_te}} basis points a year in every row. The optimised portfolios realise {{nt_paths_te}}, so the optimiser lowers the tracking error by {{nt_diff_lo}} to {{nt_diff_hi}} basis points a year, the most with RiskMetrics and the least with the sample covariance of 120 monthly returns.</p>
 <div id="f1" class="chart short"></div>
 <button type="button" class="tbtn" data-table="f1" aria-pressed="false">Table</button><div class="tbl tw" id="t-f1" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees.</p>
@@ -275,32 +275,32 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <section id="replication" class="view">
 <nav class="ch-map" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#replication" aria-current="step"><span class="ch-map__n">1</span><span class="ch-map__name">Replication</span><span class="ch-map__sub">The paper's Sharpe ratios and turnover, recomputed</span></a>
-<a class="ch-map__piece" href="#mandate"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive tilt</span></a>
-<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a tilted index</span></a>
+<a class="ch-map__piece" href="#mandate"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive industry tilt</span></a>
+<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a factor-tilted index</span></a>
 </nav>
-<p class="ch-view-lead">Whether the paper's Sharpe ratios and turnover figures reproduce, and how the rules have done since.</p>
-<p class="lead">DeMiguel, Garlappi and Uppal (2009) asked whether optimised portfolios do better than 1/N out of sample and found that none of their optimising rules did so reliably. Their rules include sample mean-variance, Bayes-Stein, which shrinks the estimated means towards a common value, and minimum variance, the portfolio with the smallest estimated variance. Their Sharpe ratios and turnover figures are recomputed here on four of the five datasets the paper takes from French's library, each compared with the published value within a set margin, and the comparison is run forward to {{last_w}}.</p>
+<p class="ch-view-lead">Whether the paper's Sharpe ratios and turnover figures reproduce, and how the strategies have done since.</p>
+<p class="lead">DeMiguel, Garlappi and Uppal (2009) asked whether optimised portfolios do better than 1/N out of sample and found that none of their optimising strategies did so reliably. Their strategies include sample mean-variance, Bayes-Stein, which shrinks the estimated means towards a common value, and minimum variance, the portfolio with the smallest estimated variance. Their Sharpe ratios and turnover figures are recomputed here on four of the five datasets the paper takes from French's library, each compared with the published value within a set tolerance, and the comparison is run forward to {{last_w}}.</p>
 
 <figure class="fig" data-key="rep" data-kind="figure" id="{{id:rep}}">
 <h2>Figure {{n:rep}} | The replication beside the paper, {{paper_lo_w}} to {{paper_hi_w}}</h2>
-<p class="cap">Each point is one rule on one dataset, the replicated value against the paper's. First panel: the Sharpe ratio, with lines 0.03 either side of the diagonal. Second panel: turnover relative to 1/N on log scales, with lines 25 per cent either side.</p>
+<p class="cap">Each point is one strategy on one dataset, the replicated value against the paper's. First panel: the Sharpe ratio, with lines 0.03 either side of the diagonal. Second panel: turnover relative to 1/N on log scales, with lines 25 per cent either side.</p>
 <p class="text">Of the paper's 40 Sharpe ratios, 30 are tested, and {{gated_pass}} fall within 0.03 of the published value. The miss, in red, is minimum variance on FF-4-factor: 0.033 against -0.018. The ten hollow points are not tested. Four are the paper's in-sample portfolio, built with hindsight. Six are sample mean-variance and Bayes-Stein on three datasets, which trade more than 100 times as much as 1/N, and ten basis points of noise in the returns move their Sharpe ratios by 0.12 to 0.25. All {{turn_n}} tested turnover figures of the portfolios that trade fall within 25 per cent of the paper's.</p>
 <div class="panels">
 <div class="panel"><h4>Sharpe ratio, within 0.03</h4><div id="f11a" class="chart"></div></div>
 <div class="panel"><h4>Turnover relative to 1/N, within 25 per cent</h4><div id="f11b" class="chart"></div></div>
 </div>
 <button type="button" class="tbtn" data-table="f11" aria-pressed="false">Table</button><div class="tbl tw" id="t-f11" hidden></div>
-<p class="basis">Simulated. Monthly rebalancing with a 120-month estimation window. Before costs.</p>
+<p class="basis">Simulated. Monthly rebalancing with a 120-month rolling estimation window. Before costs.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations, with the published values from DeMiguel, Garlappi and Uppal (2009), Tables 3 and 5. Monthly, {{paper_lo_w}} to {{paper_hi_w}}, US portfolios, USD.</p>
 </figure>
 
 <figure class="fig" data-key="since" data-kind="figure" id="{{id:since}}">
 <h2>Figure {{n:since}} | Sharpe ratios in the paper's period and since, by dataset, to {{new_hi_w}}</h2>
-<p class="cap">Each rule's Sharpe ratio in the paper's period (grey) and in the {{new_months}} months since ({{new_lo_w}} to {{new_hi_w}}, navy), one panel per dataset, and the dotted line is 1/N in the new period.</p>
-<p class="text">In the {{new_months}} months since the paper, no optimising rule's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test, on any of the {{datasets_w}} datasets. The one Sharpe ratio above 1/N's at that level is {{beat_cell}}, which is not an optimising rule, and the five below it are minimum-variance rules. Their weights load on the size and value factors, whose returns were small or negative over these years.</p>
+<p class="cap">Each strategy's Sharpe ratio in the paper's period (grey) and in the {{new_months}} months since ({{new_lo_w}} to {{new_hi_w}}, navy), one panel per dataset, and the dotted line is 1/N in the new period.</p>
+<p class="text">In the {{new_months}} months since the paper, no optimising strategy's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test, on any of the {{datasets_w}} datasets. The one Sharpe ratio above 1/N's at that level is {{beat_cell}}, which is not an optimising strategy, and the five below it are minimum-variance strategies. Their weights load on the size and value factors, whose returns were small or negative over these years.</p>
 <div class="panels" id="f12"></div>
 <button type="button" class="tbtn" data-table="f12" aria-pressed="false">Table</button><div class="tbl tw" id="t-f12" hidden></div>
-<p class="basis">Simulated. Monthly rebalancing with a 120-month estimation window. Before costs.</p>
+<p class="basis">Simulated. Monthly rebalancing with a 120-month rolling estimation window. Before costs.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{paper_lo_w}} to {{new_hi_w}}, US portfolios, USD.</p>
 </figure>
 </section>
@@ -308,14 +308,14 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <section id="mandate" class="view">
 <nav class="ch-map" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#replication"><span class="ch-map__n">1</span><span class="ch-map__name">Replication</span><span class="ch-map__sub">The paper's Sharpe ratios and turnover, recomputed</span></a>
-<a class="ch-map__piece" href="#mandate" aria-current="step"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive tilt</span></a>
-<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a tilted index</span></a>
+<a class="ch-map__piece" href="#mandate" aria-current="step"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive industry tilt</span></a>
+<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a factor-tilted index</span></a>
 </nav>
-<p class="ch-view-lead">How much tracking error the optimiser saves under the tilt alone, and at what turnover.</p>
-<p class="lead">An index fund that holds Coal, Oil and Utilities at no more than half their benchmark weight has to put the weight it removes somewhere. The optimised portfolios place it with an optimiser. Six of them each use one covariance estimator (a method that turns a window of past returns into a table of variances and covariances), and the seventh is a robust portfolio built from five of the six. All seven hold every other industry within 2 percentage points of its benchmark weight and trade at most 2 per cent a month. The naive tilt holds the three at exactly half and spreads the removed weight over the other 46 industries in proportion to their benchmark weights, with no risk model. Both start as the benchmark in {{first_w}} and rebalance every month.</p>
+<p class="ch-view-lead">How much tracking error the optimiser saves under the industry tilt alone, and at what turnover.</p>
+<p class="lead">An index fund that holds Coal, Oil and Utilities at no more than half their benchmark weight has to put the weight it removes somewhere. The optimised portfolios place it with an optimiser. Six of them each use one covariance estimator (a method that turns a window of past returns into a table of variances and covariances), and the seventh is a robust portfolio built from five of the six. All seven hold every other industry within 2 percentage points of its benchmark weight and trade at most 2 per cent a month. The naive industry tilt holds the three at exactly half and spreads the removed weight over the other 46 industries in proportion to their benchmark weights, with no risk model. Both start as the benchmark in {{first_w}} and rebalance every month.</p>
 
 <figure class="fig" data-key="tediff" data-kind="figure" id="{{id:tediff}}">
-<h2>Figure {{n:tediff}} | The naive tilt's realised tracking error minus each optimised portfolio's, {{first_w}} to {{last_w}}</h2>
+<h2>Figure {{n:tediff}} | The naive industry tilt's realised tracking error minus each optimised portfolio's, {{first_w}} to {{last_w}}</h2>
 <p class="cap">The difference in basis points a year, with its 95 per cent interval from the paired variance test of Ledoit and Wolf (2011), one row per optimised portfolio.</p>
 <p class="text">Every difference is above zero. Each p-value (the probability of a difference at least this large if the two tracking errors were equal) is adjusted by Holm's correction for the seven comparisons made together. The adjusted values are {{nt_holm_lo}} to {{nt_holm_hi}}, so each difference is statistically significant at the 5 per cent level.</p>
 <div id="f-tediff" class="chart short"></div>
@@ -325,9 +325,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="cum" data-kind="figure" id="{{id:cum}}">
-<h2>Figure {{n:cum}} | Cumulative active return under the tilt alone, {{first_w}} to {{last_w}}</h2>
-<p class="cap">The running sum of the monthly active returns, in per cent, the naive tilt (orange) and the seven optimised portfolios (grey).</p>
-<p class="text">The naive tilt's line swings more widely than the optimised portfolios', which is what its higher tracking error measures, and over the whole sample it ends higher, at {{nt_cum_end}} per cent against {{nt_paths_cum_end}}. Month by month, its active return is the weight removed from Coal, Oil and Utilities times the spread between the other industries' return and theirs, a spread that averaged {{spread_mean}} per cent a year with a standard deviation of {{spread_sd}} per cent a year, so where the line ends is a property of this period. On a paired test, no difference in information ratio is statistically significant at the 5 per cent level after Holm's correction.</p>
+<h2>Figure {{n:cum}} | Cumulative active return under the industry tilt alone, {{first_w}} to {{last_w}}</h2>
+<p class="cap">The running sum of the monthly active returns, in per cent, the naive industry tilt (orange) and the seven optimised portfolios (grey).</p>
+<p class="text">The naive industry tilt's line swings more widely than the optimised portfolios', which is what its higher tracking error measures, and over the whole sample it ends higher, at {{nt_cum_end}} per cent against {{nt_paths_cum_end}}. Month by month, its active return is the weight removed from Coal, Oil and Utilities times the spread between the other industries' return and theirs, a spread that averaged {{spread_mean}} per cent a year with a standard deviation of {{spread_sd}} per cent a year, so where the line ends is a property of this period. On a paired test, no difference in information ratio is statistically significant at the 5 per cent level after Holm's correction.</p>
 <div id="f-cum" class="chart"></div>
 <button type="button" class="tbtn" data-table="f-cum" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-cum" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees.</p>
@@ -335,9 +335,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="expo" data-kind="figure" id="{{id:expo}}">
-<h2>Figure {{n:expo}} | Mean active exposure to six factors under the tilt alone, {{first_w}} to {{last_w}}</h2>
-<p class="cap">The mean over the months of each portfolio's exposure to each factor minus the benchmark's, the naive tilt (orange) and the seven optimised portfolios (grey).</p>
-<p class="text">Moving weight from Coal, Oil and Utilities to the other industries lowers the exposures to value, profitability, investment and momentum. The naive tilt's are {{nt_x_hml}}, {{nt_x_rmw}}, {{nt_x_cma}} and {{nt_x_mom}}. The optimised portfolios' exposures to value, profitability and investment are closer to zero and their exposures to momentum of the same size, consistent with the optimiser holding more of the industries whose returns move with the three tilted ones.</p>
+<h2>Figure {{n:expo}} | Mean active exposure to six factors under the industry tilt alone, {{first_w}} to {{last_w}}</h2>
+<p class="cap">The mean over the months of each portfolio's exposure to each factor minus the benchmark's, the naive industry tilt (orange) and the seven optimised portfolios (grey).</p>
+<p class="text">Moving weight from Coal, Oil and Utilities to the other industries lowers the exposures to value, profitability, investment and momentum. The naive industry tilt's are {{nt_x_hml}}, {{nt_x_rmw}}, {{nt_x_cma}} and {{nt_x_mom}}. The optimised portfolios' exposures to value, profitability and investment are closer to zero and their exposures to momentum of the same size, consistent with the optimiser holding more of the industries whose returns move with the three tilted ones.</p>
 <div id="f-expo" class="chart short"></div>
 <button type="button" class="tbtn" data-table="f-expo" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-expo" hidden></div>
 <p class="basis">Simulated. Each industry's exposures come from a regression of its daily return minus the one-month Treasury bill rate on the six factors over the three years before the month.</p>
@@ -345,9 +345,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="turn" data-kind="figure" id="{{id:turn}}">
-<h2>Figure {{n:turn}} | Turnover and active return under the tilt alone, before and after trading costs, {{first_w}} to {{last_w}}</h2>
+<h2>Figure {{n:turn}} | Turnover and active return under the industry tilt alone, before and after trading costs, {{first_w}} to {{last_w}}</h2>
 <p class="cap">First panel: mean one-way turnover, per cent a month. Second panel: active return before costs (hollow) and after a cost of 100 basis points per unit of one-way turnover (filled), basis points a year.</p>
-<p class="text">The naive tilt trades {{nt_turn}} per cent of the portfolio a month against {{nt_paths_turn}} for the optimised portfolios, and it exceeds the turnover limit of 2 per cent in {{nt_cap}} of the {{months}} months. After costs its active return is {{nt_net}} basis points a year against {{nt_paths_net}}, a gap wider than before costs because it trades less.</p>
+<p class="text">The naive industry tilt trades {{nt_turn}} per cent of the portfolio a month against {{nt_paths_turn}} for the optimised portfolios, and it exceeds the turnover limit of 2 per cent in {{nt_cap}} of the {{months}} months. After costs its active return is {{nt_net}} basis points a year against {{nt_paths_net}}, a gap wider than before costs because it trades less.</p>
 <div class="panels">
 <div class="panel"><h4>One-way turnover, per cent a month</h4><div id="f-turn-a" class="chart short"></div></div>
 <div class="panel"><h4>Active return, basis points a year</h4><div id="f-turn-b" class="chart short"></div></div>
@@ -358,10 +358,10 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <div class="fig" data-key="irt" data-kind="table" id="{{id:irt}}-block">
-<h2 id="{{id:irt}}">Table {{n:irt}} | Information ratios under the tilt alone, with their standard errors, {{first_w}} to {{last_w}}</h2>
+<h2 id="{{id:irt}}">Table {{n:irt}} | Information ratios under the industry tilt alone, with their standard errors, {{first_w}} to {{last_w}}</h2>
 <p class="cap">The active return per year divided by the realised tracking error, before costs and after costs of 50 and 100 basis points per unit of one-way turnover, with the standard error in brackets.</p>
 <div class="tw"><div class="tscroll" id="table-irt"></div></div>
-<p class="basis">Simulated. The standard errors come from 2,000 resamples of the months in blocks of 12, with the cost held at its full-sample figure. Each difference between the naive tilt's ratio and an optimised portfolio's is computed on the same resamples. Before costs the differences, {{nt_irgap}}, have paired standard errors of {{nt_ir_pse}}, and none is statistically significant at the 5 per cent level. At 100 basis points {{nt_ir_100_alone}} of the seven are statistically significant tested on their own, and {{nt_ir_100_holm}} after Holm's correction.</p>
+<p class="basis">Simulated. The standard errors come from 2,000 resamples of the months in blocks of 12, with the cost held at its full-sample figure. Each difference between the naive industry tilt's ratio and an optimised portfolio's is computed on the same resamples. Before costs the differences, {{nt_irgap}}, have paired standard errors of {{nt_ir_pse}}, and none is statistically significant at the 5 per cent level. At 100 basis points {{nt_ir_100_alone}} of the seven are statistically significant tested on their own, and {{nt_ir_100_holm}} after Holm's correction.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{first_w}} to {{last_w}}, US industries, USD.</p>
 </div>
 </section>
@@ -369,16 +369,16 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <section id="factor" class="view">
 <nav class="ch-map" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#replication"><span class="ch-map__n">1</span><span class="ch-map__name">Replication</span><span class="ch-map__sub">The paper's Sharpe ratios and turnover, recomputed</span></a>
-<a class="ch-map__piece" href="#mandate"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive tilt</span></a>
-<a class="ch-map__piece" href="#factor" aria-current="step"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a tilted index</span></a>
+<a class="ch-map__piece" href="#mandate"><span class="ch-map__n">2</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">The optimiser against a naive industry tilt</span></a>
+<a class="ch-map__piece" href="#factor" aria-current="step"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a factor-tilted index</span></a>
 </nav>
-<p class="ch-view-lead">How much factor exposure the optimiser seeks for each basis point of tracking error, and how much its returns realise, against a tilted index.</p>
-<p class="lead">Under the same tilt, with tobacco and weapons excluded and a beta of one, the optimiser makes the factor objective, the sum of the portfolio's active exposures to value, profitability, investment and momentum, as large as it can while its forecast tracking error stays within 100 basis points a year. The tilted index moves each industry's weight up or down with its factor score, the sum of its exposures to the four, as far as the bound and a floor of zero allow, with no risk model and no budget.</p>
+<p class="ch-view-lead">How much factor exposure the optimiser seeks for each basis point of tracking error, and how much its returns realise, against a factor-tilted index.</p>
+<p class="lead">Under the same industry tilt, with tobacco and weapons excluded and a beta of one, the optimiser makes the factor tilt, the sum of the portfolio's active exposures to value, profitability, investment and momentum, as large as it can while its forecast tracking error stays within 100 basis points a year. The factor-tilted index moves each industry's weight up or down with its factor score, the sum of its exposures to the four, as far as the bound and a floor of zero allow, with no risk model and no risk budget.</p>
 
 <figure class="fig" data-key="epb" data-kind="figure" id="{{id:epb}}">
-<h2>Figure {{n:epb}} | Forecast and realised factor exposure, the tilted index beside each optimised portfolio, {{first_w}} to {{last_w}}</h2>
-<p class="cap">First panel: exposure per basis point of realised tracking error, the forecast exposure in the upper bar of each pair and the realised exposure in the teal bar below it, each divided by the realised tracking error in basis points a year. Second panel: the mean forecast exposure against the realised tracking error. The tilted index is orange, the optimised portfolios navy.</p>
-<p class="text">The tilted index's forecast exposure per basis point is {{ti_epb}} and the optimised portfolios' {{ti_paths_epb}}, {{ti_ratio_lo}} to {{ti_ratio_hi}} times as much. Each difference is statistically significant at the 5 per cent level on a paired block bootstrap after Holm's correction across the seven, with adjusted p-values of {{ti_holm}}. The tilted index's tracking error, {{ti_te}} basis points a year, lies inside the optimised portfolios' range of {{ti_paths_te}}, so the two are compared at tracking errors of the same size. Measured on the returns, the optimised portfolios realise {{ti_rx_frac}} of their forecast exposure and the tilted index {{ti_rx_index}} times its own. Their realised exposure per basis point is {{ti_rratio2_lo}} to {{ti_rratio2_hi}} times the tilted index's {{ti_rx_epb}}, and no difference is statistically significant at the 5 per cent level after Holm's correction. The tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level, so the data put no useful bound on the multiple.</p>
+<h2>Figure {{n:epb}} | Forecast and realised factor exposure, the factor-tilted index beside each optimised portfolio, {{first_w}} to {{last_w}}</h2>
+<p class="cap">First panel: exposure per basis point of realised tracking error, the forecast exposure in the upper bar of each pair and the realised exposure in the teal bar below it, each divided by the realised tracking error in basis points a year. Second panel: the mean forecast exposure against the realised tracking error. The factor-tilted index is orange, the optimised portfolios navy.</p>
+<p class="text">The factor-tilted index's forecast exposure per basis point is {{ti_epb}} and the optimised portfolios' {{ti_paths_epb}}, {{ti_ratio_lo}} to {{ti_ratio_hi}} times as much. Each difference is statistically significant at the 5 per cent level on a paired block bootstrap after Holm's correction across the seven, with adjusted p-values of {{ti_holm}}. The factor-tilted index's tracking error, {{ti_te}} basis points a year, lies inside the optimised portfolios' range of {{ti_paths_te}}, so the two are compared at tracking errors of the same size. Measured on the returns, the optimised portfolios realise {{ti_rx_frac}} of their forecast exposure and the factor-tilted index {{ti_rx_index}} times its own. Their realised exposure per basis point is {{ti_rratio2_lo}} to {{ti_rratio2_hi}} times the factor-tilted index's {{ti_rx_epb}}, and no difference is statistically significant at the 5 per cent level after Holm's correction. The factor-tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level, so the data put no useful bound on the multiple.</p>
 <div class="panels">
 <div class="panel"><h4>Forecast and realised exposure per basis point</h4><div id="f-epb-a" class="chart short"></div></div>
 <div class="panel"><h4>Forecast exposure against tracking error</h4><div id="f-epb-b" class="chart short"></div></div>
@@ -389,9 +389,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="k" data-kind="figure" id="{{id:k}}">
-<h2>Figure {{n:k}} | How far the tilted index moves from the benchmark each month, {{first_w}} to {{last_w}}</h2>
+<h2>Figure {{n:k}} | How far the factor-tilted index moves from the benchmark each month, {{first_w}} to {{last_w}}</h2>
 <p class="cap">The multiple k that scales every industry's change in weight, by month. A dot marks a month in which the floor at zero set k, and every other month's k was set by the bound.</p>
-<p class="text">One k scales all 44 industries, and the change in an industry's active weight is its weight times k times the distance of its score from the average, so the largest industries reach the bound first and set k for the others. The bound set k in {{k_bound}} of the {{months}} months, most often at Banks and Computer Software, and the floor in {{k_floor}}, all at Gold. The median k is {{k_median}}, so the tilted index leaves part of the room the bound gives the smaller industries unused.</p>
+<p class="text">One k scales all 44 industries, and the change in an industry's active weight is its weight times k times the distance of its score from the average, so the largest industries reach the bound first and set k for the others. The bound set k in {{k_bound}} of the {{months}} months, most often at Banks and Computer Software, and the floor in {{k_floor}}, all at Gold. The median k is {{k_median}}, so the factor-tilted index leaves part of the room the bound gives the smaller industries unused.</p>
 <div id="f-k" class="chart short"></div>
 <button type="button" class="tbtn" data-table="f-k" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-k" hidden></div>
 <p class="basis">Simulated. Each month's k is the largest at which every active weight of the 44 stays within 2 percentage points and no weight falls below zero.</p>
@@ -399,9 +399,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="fatt" data-kind="figure" id="{{id:fatt}}">
-<h2>Figure {{n:fatt}} | Where the active return came from under the factor objective, {{first_w}} to {{last_w}}</h2>
+<h2>Figure {{n:fatt}} | Where the active return came from under the factor tilt, {{first_w}} to {{last_w}}</h2>
 <p class="cap">Each portfolio's active return split into six factor contributions and a residual, basis points a year, with the active return marked.</p>
-<p class="text">For the optimised portfolios the six factors contributed {{fp_ftot}} basis points a year and the residual, the part the factors do not explain, {{fp_resid}}, which cancelled most of it. For the tilted index the factors contributed {{ti_ftot}} and the residual {{ti_resid}}.</p>
+<p class="text">For the optimised portfolios the six factors contributed {{fp_ftot}} basis points a year and the residual, the part the factors do not explain, {{fp_resid}}, which cancelled most of it. For the factor-tilted index the factors contributed {{ti_ftot}} and the residual {{ti_resid}}.</p>
 <div id="f-fatt" class="chart"></div>
 <button type="button" class="tbtn" data-table="f-fatt" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-fatt" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees. A contribution is the active exposure to a factor times the factor's return in the month.</p>
@@ -409,9 +409,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="fturn" data-kind="figure" id="{{id:fturn}}">
-<h2>Figure {{n:fturn}} | Turnover and active return under the factor objective, before and after trading costs, {{first_w}} to {{last_w}}</h2>
+<h2>Figure {{n:fturn}} | Turnover and active return under the factor tilt, before and after trading costs, {{first_w}} to {{last_w}}</h2>
 <p class="cap">First panel: mean one-way turnover, per cent a month. Second panel: active return before costs (hollow) and after a cost of 100 basis points per unit of one-way turnover (filled), basis points a year.</p>
-<p class="text">The tilted index trades {{ti_turn}} per cent of the portfolio a month against {{ti_paths_turn}} for the optimised portfolios. Before costs it earned {{ti_gross}} basis points a year against {{ti_paths_gross}}, and after costs {{ti_net}} against {{ti_paths_net}}. On a paired test, no difference in information ratio is statistically significant at the 5 per cent level, at any cost.</p>
+<p class="text">The factor-tilted index trades {{ti_turn}} per cent of the portfolio a month against {{ti_paths_turn}} for the optimised portfolios. Before costs it earned {{ti_gross}} basis points a year against {{ti_paths_gross}}, and after costs {{ti_net}} against {{ti_paths_net}}. On a paired test, no difference in information ratio is statistically significant at the 5 per cent level, at any cost.</p>
 <div class="panels">
 <div class="panel"><h4>One-way turnover, per cent a month</h4><div id="f-fturn-a" class="chart short"></div></div>
 <div class="panel"><h4>Active return, basis points a year</h4><div id="f-fturn-b" class="chart short"></div></div>
@@ -422,18 +422,18 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <div class="fig" data-key="irf" data-kind="table" id="{{id:irf}}-block">
-<h2 id="{{id:irf}}">Table {{n:irf}} | Information ratios under the factor objective, with their standard errors, {{first_w}} to {{last_w}}</h2>
+<h2 id="{{id:irf}}">Table {{n:irf}} | Information ratios under the factor tilt, with their standard errors, {{first_w}} to {{last_w}}</h2>
 <p class="cap">The active return per year divided by the realised tracking error, before costs and after costs of 50 and 100 basis points per unit of one-way turnover, with the standard error in brackets.</p>
 <div class="tw"><div class="tscroll" id="table-irf"></div></div>
-<p class="basis">Simulated. The standard errors come from 2,000 resamples of the months in blocks of 12, with the cost held at its full-sample figure. Each difference between the tilted index's ratio and an optimised portfolio's is computed on the same resamples. Before costs the differences, {{ti_irgap}}, have paired standard errors of {{ti_ir_pse}}. None is statistically significant at the 5 per cent level, before or after costs.</p>
+<p class="basis">Simulated. The standard errors come from 2,000 resamples of the months in blocks of 12, with the cost held at its full-sample figure. Each difference between the factor-tilted index's ratio and an optimised portfolio's is computed on the same resamples. Before costs the differences, {{ti_irgap}}, have paired standard errors of {{ti_ir_pse}}. None is statistically significant at the 5 per cent level, before or after costs.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{first_w}} to {{last_w}}, US industries, USD.</p>
 </div>
 
 <div class="fig" data-key="bud" data-kind="table" id="{{id:bud}}-block">
-<h2 id="{{id:bud}}">Table {{n:bud}} | Forecast exposure per basis point at budgets of 75 and 150 basis points, {{first_w}} to {{last_w}}</h2>
-<p class="cap">The optimised portfolios of the five estimators other than RiskMetrics, the only ones run at the two other budgets, beside the tilted index.</p>
+<h2 id="{{id:bud}}">Table {{n:bud}} | Forecast exposure per basis point at risk budgets of 75 and 150 basis points, {{first_w}} to {{last_w}}</h2>
+<p class="cap">The optimised portfolios of the five estimators other than RiskMetrics, the only ones run at the two other risk budgets, beside the factor-tilted index.</p>
 <div class="tw"><div class="tscroll" id="table-bud"></div></div>
-<p class="basis">Simulated. At both budgets every optimised portfolio has more forecast exposure per basis point than the tilted index.</p>
+<p class="basis">Simulated. At both risk budgets every optimised portfolio has more forecast exposure per basis point than the factor-tilted index.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{first_w}} to {{last_w}}, US industries, USD.</p>
 </div>
 </section>
@@ -441,23 +441,23 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <section id="method" class="view method">
 <p class="ch-view-lead">The data, what is known at each date, the costs, what the study cannot show, and the terms.</p>
 <h2>Method</h2>
-<p><strong>Universe and period.</strong> Parts 2 and 3 run on Kenneth R. French's 49 value-weighted industry portfolios and his six factors, downloaded at run time, vintage {{vintage}}, over the {{months}} months from {{first_w}} to {{last_w}}. The benchmark is the cap-weighted combination of the 49, rebuilt from French's firm counts and average sizes. The replication uses four of the five datasets the paper takes from the library (Industry, MKT/SMB/HML, FF-1-factor, FF-4-factor), with a 120-month estimation window, so {{paper_lo_w}} to {{paper_hi_w}} out of sample, and then every month to {{last_w}}.</p>
-<p><strong>The optimised portfolios.</strong> They come from the companion study, Which risk model for an index mandate?, whose tables and code are copied unchanged into this repository. Each month the optimiser forms the long-only weights with the smallest forecast tracking error under the tilt alone, or the largest factor objective within the budget, with one of six covariance estimators (methods that turn a window of past returns into a table of variances and covariances): the sample covariance, Ledoit-Wolf shrinkage, a six-factor model and a principal-component model on three years of daily returns, the sample covariance of 120 monthly returns, and RiskMetrics on five years of daily returns. The seventh optimised portfolio is a robust portfolio built from the first five estimators at once. Before any figure of a naive portfolio is computed, one optimised portfolio in each part is rebuilt from the copied code and checked against the recorded one.</p>
-<p><strong>The two naive portfolios.</strong> The naive tilt halves Coal, Oil and Utilities and scales the other 46 industries up by the same multiple. The tilted index excludes tobacco and weapons as well, then multiplies each of the other 44 weights by one plus k times the distance of the industry's factor score from their weighted average score, with k the largest value the bound and the floor at zero allow. Neither is held to the turnover limit, and the tilted index is not held to a beta of one.</p>
+<p><strong>Universe and period.</strong> Parts 2 and 3 run on Kenneth R. French's 49 value-weighted industry portfolios and his six factors, downloaded at run time, vintage {{vintage}}, over the {{months}} months from {{first_w}} to {{last_w}}. The benchmark is the cap-weighted combination of the 49, rebuilt from French's firm counts and average sizes. The replication uses four of the five datasets the paper takes from the library (Industry, MKT/SMB/HML, FF-1-factor, FF-4-factor), with a 120-month rolling estimation window, so {{paper_lo_w}} to {{paper_hi_w}} out of sample, and then every month to {{last_w}}.</p>
+<p><strong>The optimised portfolios.</strong> They come from the companion study, Which risk model for an index mandate?, whose tables and code are copied unchanged into this repository. Each month the optimiser forms the long-only weights with the smallest forecast tracking error under the industry tilt alone, or the largest factor tilt within the risk budget, with one of six covariance estimators (methods that turn a window of past returns into a table of variances and covariances): the sample covariance, Ledoit-Wolf shrinkage, a six-factor model and a principal-component model on three years of daily returns, the sample covariance of 120 monthly returns, and RiskMetrics on five years of daily returns. The seventh optimised portfolio is a robust portfolio built from the first five estimators at once. Before any figure of a naive portfolio is computed, one optimised portfolio in each part is rebuilt from the copied code and checked against the recorded one.</p>
+<p><strong>The two naive portfolios.</strong> The naive industry tilt halves Coal, Oil and Utilities and scales the other 46 industries up by the same multiple. The factor-tilted index excludes tobacco and weapons as well, then multiplies each of the other 44 weights by one plus k times the distance of the industry's factor score from their weighted average score, with k the largest value the bound and the floor at zero allow. Neither is held to the turnover limit, and the factor-tilted index is not held to a beta of one.</p>
 <p><strong>What is known at each date.</strong> Every weight is formed from data before its month: the covariance estimates from the window before the month and the industries' factor exposures from the three years of daily returns before it. French's files are a single vintage, so every month's returns are as French had revised them at the download date, which a portfolio run in real time would not have had.</p>
 <p><strong>Costs.</strong> Returns are gross of fees. Trading cost is charged at 50 or 100 basis points per unit of one-way turnover where stated, after the fact.</p>
-<p><strong>Tests.</strong> Under the tilt alone, each pair of realised tracking errors is compared with the paired variance test of Ledoit and Wolf (2011), resampling blocks of 12 months 2,000 times. Under the factor objective, each difference in forecast exposure per basis point is computed on 2,000 block resamples of the same months for both portfolios. Holm's correction is applied across the seven comparisons of each part. The margins of the replication were fixed before the code ran, except the limit on which Sharpe ratios are tested, set after the first replication results. On all 36 out-of-sample Sharpe ratios, 31 are within 0.03. Three further analyses complete the comparisons. In the first, each difference in information ratio is tested on the same resamples, with its paired standard error and Holm's correction at each cost. In the second, the naive tilt's active return is written as the weight removed from Coal, Oil and Utilities times the spread between the other industries' return and theirs. In the third, the realised exposure is measured, the sum of the slopes on value, profitability, investment and momentum when each portfolio's monthly active returns are regressed on the six factors' monthly returns, and its difference per basis point is tested on the same resamples.</p>
-<p><strong>What the study cannot show.</strong> Each naive portfolio is one construction, and the tilted index's exposure depends on how it is built, since its largest industries set k for all the others. The assets are industry portfolios, so a stock-level mandate may behave differently. The comparison of returns rests on one sample, and the spread behind the naive tilt's return averaged {{spread_mean}} per cent a year with a standard deviation of {{spread_sd}} per cent a year.</p>
+<p><strong>Tests.</strong> Under the industry tilt alone, each pair of realised tracking errors is compared with the paired variance test of Ledoit and Wolf (2011), resampling blocks of 12 months 2,000 times. Under the factor tilt, each difference in forecast exposure per basis point is computed on 2,000 block resamples of the same months for both portfolios. Holm's correction is applied across the seven comparisons of each part. The tolerances of the replication were fixed before the code ran, except the limit on which Sharpe ratios are tested. On all 36 out-of-sample Sharpe ratios, 31 are within 0.03. Three further analyses complete the comparisons. In the first, each difference in information ratio is tested on the same resamples, with its paired standard error and Holm's correction at each cost. In the second, the naive industry tilt's active return is written as the weight removed from Coal, Oil and Utilities times the spread between the other industries' return and theirs. In the third, the realised exposure is measured, the sum of the slopes on value, profitability, investment and momentum when each portfolio's monthly active returns are regressed on the six factors' monthly returns, and its difference per basis point is tested on the same resamples.</p>
+<p><strong>What the study cannot show.</strong> Each naive portfolio is one construction, and the factor-tilted index's exposure depends on how it is built, since its largest industries set k for all the others. The assets are industry portfolios, so a stock-level mandate may behave differently. The comparison of returns rests on one sample, and the spread behind the naive industry tilt's return averaged {{spread_mean}} per cent a year with a standard deviation of {{spread_sd}} per cent a year.</p>
 
 {{exhibit_table}}
 
 <h2 id="terms">Terms</h2>
 <dl class="terms">
-<dt>1/N</dt><dd>the rule that holds every asset at the same weight and rebalances to it each month.</dd>
-<dt>Rule</dt><dd>any of the nine portfolio rules of the replication: 1/N, sample-based mean-variance, Bayes-Stein, minimum variance, the value-weighted market, the short-sale-constrained versions of the three optimising rules, and the generalised minimum-variance rule.</dd>
-<dt>Bayes-Stein</dt><dd>the rule of Jorion (1986) that shrinks each estimated mean towards one common value.</dd>
-<dt>Estimation window</dt><dd>the months of returns a rule sees when it forms its weights, 120 in the paper.</dd>
-<dt>Out-of-sample</dt><dd>the months after a rule's estimation window, on which its weights are tested.</dd>
+<dt>1/N</dt><dd>the strategy that holds every asset at the same weight and rebalances to it each month, also referred to as the equal-weights portfolio.</dd>
+<dt>Strategy</dt><dd>any of the nine portfolio strategies of the replication: 1/N, sample-based mean-variance, Bayes-Stein, minimum variance, the value-weighted market, the short-sale-constrained versions of the three optimising strategies, and the generalised minimum-variance strategy.</dd>
+<dt>Bayes-Stein</dt><dd>the strategy of Jorion (1986) that shrinks each estimated mean towards one common value.</dd>
+<dt>Rolling estimation window</dt><dd>the months of returns a strategy sees when it forms its weights, 120 in the paper, moved forward one month at each rebalance.</dd>
+<dt>Out-of-sample</dt><dd>the months after a strategy's rolling estimation window, on which its weights are tested.</dd>
 <dt>Sharpe ratio</dt><dd>the mean monthly excess return, i.e., the return minus the one-month Treasury bill rate, divided by its standard deviation.</dd>
 <dt>Turnover</dt><dd>the sum of absolute weight changes at a rebalance. One-way turnover is half of it, the share of the portfolio sold.</dd>
 <dt>Vintage</dt><dd>the version of French's files, named by the CRSP database they were built from.</dd>
@@ -469,22 +469,22 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <dt>Active weight</dt><dd>an industry's weight in the portfolio minus its benchmark weight.</dd>
 <dt>Active return</dt><dd>the portfolio's return minus the benchmark's.</dd>
 <dt>Basis point</dt><dd>a hundredth of a percentage point.</dd>
-<dt>Tilt</dt><dd>holding Coal, Oil and Utilities at no more than half their benchmark weight.</dd>
-<dt>Tilt alone</dt><dd>the first setting, in which the mandate holds the tilt without the two rules the factor objective adds.</dd>
-<dt>Bound</dt><dd>the rule that holds each industry outside the tilt within 2 percentage points of its benchmark weight.</dd>
+<dt>Industry tilt</dt><dd>holding Coal, Oil and Utilities at no more than half their benchmark weight.</dd>
+<dt>Industry tilt alone</dt><dd>the first setting, in which the mandate holds the industry tilt without the two rules the factor tilt adds.</dd>
+<dt>Bound</dt><dd>the rule that holds each industry outside the industry tilt within 2 percentage points of its benchmark weight.</dd>
 <dt>Turnover limit</dt><dd>the rule that each optimised portfolio trades at most 2 per cent of the portfolio a month one way.</dd>
 <dt>Optimiser</dt><dd>the routine that chooses the portfolio's weights each month from a covariance estimate, within the mandate's rules.</dd>
 <dt>Covariance estimate</dt><dd>the table of the variances and covariances of the industries' returns, from which the optimiser forecasts tracking error.</dd>
 <dt>Optimised portfolio</dt><dd>the portfolio the optimiser holds month by month with one of the six covariance estimators, or as the robust portfolio built from five of them.</dd>
-<dt>Naive tilt</dt><dd>the benchmark with Coal, Oil and Utilities held at half their benchmark weight and the removed weight spread over the other 46 industries in proportion to their benchmark weights, rebalanced to that target every month, with no risk model.</dd>
-<dt>Tilted index</dt><dd>the benchmark under the tilt and the exclusions of the factor objective, with each of the other 44 industries' weights changed by a percentage proportional to the distance of its factor score from their weighted average score, as far as the bound of 2 percentage points on each active weight and a floor of zero allow, rebalanced every month, with no risk model.</dd>
-<dt>The two naive portfolios</dt><dd>the naive tilt and the tilted index together.</dd>
+<dt>Naive industry tilt</dt><dd>the benchmark with Coal, Oil and Utilities held at half their benchmark weight and the removed weight spread over the other 46 industries in proportion to their benchmark weights, rebalanced to that target every month, with no risk model.</dd>
+<dt>Factor-tilted index</dt><dd>the benchmark under the industry tilt and the exclusions of the factor tilt, with each of the other 44 industries' weights changed by a percentage proportional to the distance of its factor score from their weighted average score, as far as the bound of 2 percentage points on each active weight and a floor of zero allow, rebalanced every month, with no risk model.</dd>
+<dt>The two naive portfolios</dt><dd>the naive industry tilt and the factor-tilted index together.</dd>
 <dt>Factor</dt><dd>a return series that many assets move with: the market (Mkt-RF), size (SMB), value (HML), profitability (RMW), investment (CMA) and momentum (Mom) factors of Fama and French and Carhart.</dd>
 <dt>Active exposure</dt><dd>the sum over industries of the active weight times the industry's beta to the factor, i.e., the slope of its return on the factor's.</dd>
 <dt>Factor score</dt><dd>the sum of an industry's exposures to value, profitability, investment and momentum.</dd>
-<dt>Factor objective</dt><dd>the sum of the portfolio's active exposures to value, profitability, investment and momentum.</dd>
-<dt>Budget</dt><dd>the largest forecast tracking error the optimiser may take while it makes the factor objective as large as it can, 100 basis points a year in the main comparison.</dd>
-<dt>Forecast exposure</dt><dd>the factor objective as the optimiser computes it, with each industry's betas from the three years before the month.</dd>
+<dt>Factor tilt</dt><dd>the sum of the portfolio's active exposures to value, profitability, investment and momentum.</dd>
+<dt>Risk budget</dt><dd>the largest forecast tracking error the optimiser may take while it makes the factor tilt as large as it can, 100 basis points a year in the main comparison.</dd>
+<dt>Forecast exposure</dt><dd>the factor tilt as the optimiser computes it, with each industry's betas from the three years before the month.</dd>
 <dt>Realised exposure</dt><dd>the sum of the slopes on value, profitability, investment and momentum when the portfolio's monthly active returns are regressed on the six factors' monthly returns.</dd>
 <dt>Exposure per basis point</dt><dd>the mean forecast exposure, or the realised exposure, divided by the realised tracking error in basis points a year.</dd>
 <dt>Information ratio</dt><dd>the active return per year divided by the realised tracking error.</dd>
@@ -494,7 +494,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <dt>Paired variance test</dt><dd>the test of Ledoit and Wolf (2011) of whether two portfolios, measured on the same months, have the same tracking error.</dd>
 <dt>Block bootstrap</dt><dd>resampling the months in blocks of twelve, so that the months of a block keep their order, and recomputing a statistic on each of 2,000 resamples.</dd>
 <dt>Holm's correction</dt><dd>an adjustment of p-values for the number of comparisons read together (Holm, 1979).</dd>
-<dt>Spread</dt><dd>the cap-weighted return of the 46 industries outside the tilt minus that of Coal, Oil and Utilities.</dd>
+<dt>Spread</dt><dd>the cap-weighted return of the 46 industries outside the industry tilt minus that of Coal, Oil and Utilities.</dd>
 </dl>
 </section>
 
@@ -587,18 +587,18 @@ dl.terms dd { margin: 0 0 0 1rem; }
     document.getElementById("table1").innerHTML = h.join("");
   }
 
-  // f1: realised tracking error, each optimised portfolio beside the naive tilt
+  // f1: realised tracking error, each optimised portfolio beside the naive industry tilt
   function f1() {
     var ps = D.paths, names = ps.map(pname), re = ps.map(function (v) { return D.nt.paths[v].te; }), traces = [];
     ps.forEach(function (v, i) { traces.push({ x: [re[i], D.nt.naive.te], y: [names[i], names[i]], mode: "lines", line: { color: CH.greyLight, width: 2 }, hoverinfo: "skip", showlegend: false }); });
     traces.push({ x: re, y: names, mode: "markers+text", name: "optimised portfolio", marker: filled(CH.navy), text: re.map(function (x) { return x.toFixed(1); }), textposition: "middle left", textfont: { size: 11, color: CH.ink }, hovertemplate: "%{y}: %{x:.1f} bp a year<extra>optimised</extra>" });
-    traces.push({ x: ps.map(function () { return D.nt.naive.te; }), y: names, mode: "markers", name: "naive tilt", marker: hollow(ORANGE), hovertemplate: "naive tilt: %{x:.1f} bp a year<extra></extra>" });
+    traces.push({ x: ps.map(function () { return D.nt.naive.te; }), y: names, mode: "markers", name: "naive industry tilt", marker: hollow(ORANGE), hovertemplate: "naive industry tilt: %{x:.1f} bp a year<extra></extra>" });
     var layout = base({ margin: { l: pick(narrow(), 110, 250), r: 16, t: 8, b: 84 } });
     layout.xaxis = axis({ value: true, title: "realised tracking error, basis points a year", range: [60, 115] });
     layout.yaxis = axis({ autorange: "reversed", tickfont: { size: 11, color: CH.ink } });
     layout.legend = legendAt(pick(narrow(), -0.34, -0.26));
     plot("f1", traces, layout);
-    setTable("f1", ["Covariance estimate", "Optimised portfolio, bp a year", "Naive tilt, bp a year", "Naive tilt minus optimised, bp a year"], ps.map(function (v) { return [pname(v), fmt(D.nt.paths[v].te, 1), fmt(D.nt.naive.te, 1), fmt(D.nt.paths[v].diff, 1, true)]; }));
+    setTable("f1", ["Covariance estimate", "Optimised portfolio, bp a year", "Naive industry tilt, bp a year", "Naive industry tilt minus optimised, bp a year"], ps.map(function (v) { return [pname(v), fmt(D.nt.paths[v].te, 1), fmt(D.nt.naive.te, 1), fmt(D.nt.paths[v].diff, 1, true)]; }));
   }
 
   // tediff: the difference with its interval
@@ -608,7 +608,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
     traces.push({ x: ps.map(function (v) { return D.nt.paths[v].diff; }), y: names, mode: "markers+text", marker: filled(CH.navy), showlegend: false, text: ps.map(function (v) { return fmt(D.nt.paths[v].diff, 1, true); }), textposition: "top center", textfont: { size: 11, color: CH.ink },
       customdata: ps.map(function (v) { var q = D.nt.paths[v]; return [q.lo, q.hi, q.holm]; }), hovertemplate: "%{y}: %{x:+.1f} bp a year, interval %{customdata[0]:+.1f} to %{customdata[1]:+.1f}, Holm p-value %{customdata[2]:.4f}<extra></extra>" });
     var layout = base({ margin: { l: pick(narrow(), 110, 250), r: 16, t: 8, b: 56 }, showlegend: false, shapes: [{ type: "line", xref: "x", yref: "paper", x0: 0, x1: 0, y0: 0, y1: 1, line: { color: CH.frame, width: 1 } }] });
-    layout.xaxis = axis({ value: true, title: pick(narrow(), "difference, bp a year", "naive tilt minus optimised portfolio, basis points a year"), range: [-2, 42] });
+    layout.xaxis = axis({ value: true, title: pick(narrow(), "difference, bp a year", "naive industry tilt minus optimised portfolio, basis points a year"), range: [-2, 42] });
     layout.yaxis = axis({ autorange: "reversed", tickfont: { size: 11, color: CH.ink } });
     plot("f-tediff", traces, layout);
     setTable("f-tediff", ["Covariance estimate", "Optimised portfolio, bp a year", "Difference, bp a year", "95% interval", "Holm p-value", "Correlation of the active returns"], ps.map(function (v) { var q = D.nt.paths[v]; return [pname(v), fmt(q.te, 1), fmt(q.diff, 1, true), fmt(q.lo, 1, true) + " to " + fmt(q.hi, 1, true), fmt(q.holm, 4), fmt(q.corr, 2)]; }));
@@ -618,7 +618,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
   function fCum() {
     var c = D.cum, traces = [];
     D.paths.forEach(function (v, i) { traces.push({ x: c.month, y: c.paths[v], mode: "lines", line: { color: CH.greyLight, width: 1.2 }, name: "optimised portfolios", legendgroup: "p", showlegend: i === 0, hovertemplate: pname(v) + ": %{y:.2f}%<extra>%{x}</extra>" }); });
-    traces.push({ x: c.month, y: c.naive, mode: "lines", line: { color: ORANGE, width: 2.2 }, name: "naive tilt", hovertemplate: "naive tilt: %{y:.2f}%<extra>%{x}</extra>" });
+    traces.push({ x: c.month, y: c.naive, mode: "lines", line: { color: ORANGE, width: 2.2 }, name: "naive industry tilt", hovertemplate: "naive industry tilt: %{y:.2f}%<extra>%{x}</extra>" });
     var layout = base({ margin: { l: 56, r: 16, t: 8, b: 72 }, hovermode: "closest" });
     layout.xaxis = axis({ type: "date", tickformat: "%Y" });
     layout.yaxis = axis({ value: true, title: "cumulative active return, %", zeroline: true, zerolinecolor: CH.frame });
@@ -627,20 +627,20 @@ dl.terms dd { margin: 0 0 0 1rem; }
     var rows = [], step = 60, n = c.month.length;
     for (var i = step - 1; i < n; i += step) { rows.push([mon(c.month[i].slice(0, 7))].concat([fmt(c.naive[i], 2, true)]).concat(D.paths.map(function (v) { return fmt(c.paths[v][i], 2, true); }))); }
     if ((n % step) !== 0) { rows.push([mon(c.month[n - 1].slice(0, 7))].concat([fmt(c.naive[n - 1], 2, true)]).concat(D.paths.map(function (v) { return fmt(c.paths[v][n - 1], 2, true); }))); }
-    setTable("f-cum", ["Month (every fifth year, and the last)", "Naive tilt, %"].concat(D.paths.map(function (v) { return pname(v) + ", %"; })), rows);
+    setTable("f-cum", ["Month (every fifth year, and the last)", "Naive industry tilt, %"].concat(D.paths.map(function (v) { return pname(v) + ", %"; })), rows);
   }
 
   // expo: mean active exposures under the tilt alone
   function fExpo() {
     var fs = D.factors, labels = fs.map(function (f) { return D.flabel[f]; }), traces = [];
     D.paths.forEach(function (v, i) { traces.push({ y: labels, x: fs.map(function (f) { return D.nt.paths[v].x[f]; }), mode: "markers", marker: { color: CH.greyLight, size: 8 }, name: "optimised portfolios", legendgroup: "p", showlegend: i === 0, hovertemplate: pname(v) + ", %{y}: %{x:+.3f}<extra></extra>" }); });
-    traces.push({ y: labels, x: fs.map(function (f) { return D.nt.naive.x[f]; }), mode: "markers", marker: { color: ORANGE, size: 11 }, name: "naive tilt", hovertemplate: "naive tilt, %{y}: %{x:+.3f}<extra></extra>" });
+    traces.push({ y: labels, x: fs.map(function (f) { return D.nt.naive.x[f]; }), mode: "markers", marker: { color: ORANGE, size: 11 }, name: "naive industry tilt", hovertemplate: "naive industry tilt, %{y}: %{x:+.3f}<extra></extra>" });
     var layout = base({ margin: { l: 110, r: 16, t: 8, b: 84 }, shapes: [{ type: "line", xref: "x", yref: "paper", x0: 0, x1: 0, y0: 0, y1: 1, line: { color: CH.frame, width: 1 } }] });
     layout.xaxis = axis({ value: true, title: "mean active exposure" });
     layout.yaxis = axis({ autorange: "reversed", tickfont: { size: 12, color: CH.ink } });
     layout.legend = legendAt(-0.26);
     plot("f-expo", traces, layout);
-    setTable("f-expo", ["Portfolio"].concat(labels), [["Naive tilt"].concat(fs.map(function (f) { return fmt(D.nt.naive.x[f], 3, true); }))].concat(D.paths.map(function (v) { return [pname(v)].concat(fs.map(function (f) { return fmt(D.nt.paths[v].x[f], 3, true); })); })));
+    setTable("f-expo", ["Portfolio"].concat(labels), [["Naive industry tilt"].concat(fs.map(function (f) { return fmt(D.nt.naive.x[f], 3, true); }))].concat(D.paths.map(function (v) { return [pname(v)].concat(fs.map(function (f) { return fmt(D.nt.paths[v].x[f], 3, true); })); })));
   }
 
   // turn and fturn: turnover, and the active return before and after costs
@@ -676,9 +676,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
     document.getElementById(id).innerHTML = h.join("");
   }
 
-  // epb: exposure per basis point, and the factor objective against the tracking error
+  // epb: exposure per basis point, and the factor tilt against the tracking error
   function fEpb() {
-    var ps = D.paths, names = ["Tilted index"].concat(ps.map(pname)), epb = [D.ti.naive.epb].concat(ps.map(function (v) { return D.ti.paths[v].epb; }));
+    var ps = D.paths, names = ["Factor-tilted index"].concat(ps.map(pname)), epb = [D.ti.naive.epb].concat(ps.map(function (v) { return D.ti.paths[v].epb; }));
     var colours = [ORANGE].concat(ps.map(function () { return CH.navy; }));
     var rx = [D.ti.naive.rx_epb].concat(ps.map(function (v) { return D.ti.paths[v].rx_epb; }));
     var t1 = [{ y: names, x: epb.map(function (x) { return x * 1e4; }), type: "bar", orientation: "h", name: "forecast", marker: { color: colours }, text: epb.map(function (x) { return x.toFixed(6); }), textposition: "outside", textfont: { size: 10, color: CH.ink }, hovertemplate: "%{y}: forecast %{text} per basis point<extra></extra>" },
@@ -688,17 +688,17 @@ dl.terms dd { margin: 0 0 0 1rem; }
     l1.yaxis = axis({ autorange: "reversed", tickfont: { size: 11, color: CH.ink } });
     plot("f-epb-a", t1, l1);
     var t2 = [{ x: ps.map(function (v) { return D.ti.paths[v].te; }), y: ps.map(function (v) { return D.ti.paths[v].obj; }), mode: "markers", name: "optimised portfolios", marker: filled(CH.navy), text: ps.map(pname), hovertemplate: "%{text}: %{x:.1f} bp, forecast exposure %{y:.3f}<extra></extra>" },
-      { x: [D.ti.naive.te], y: [D.ti.naive.obj], mode: "markers", name: "tilted index", marker: { color: ORANGE, size: 12 }, hovertemplate: "tilted index: %{x:.1f} bp, forecast exposure %{y:.3f}<extra></extra>" }];
+      { x: [D.ti.naive.te], y: [D.ti.naive.obj], mode: "markers", name: "factor-tilted index", marker: { color: ORANGE, size: 12 }, hovertemplate: "factor-tilted index: %{x:.1f} bp, forecast exposure %{y:.3f}<extra></extra>" }];
     var l2 = base({ margin: { l: 56, r: 16, t: 8, b: 84 } });
     l2.xaxis = axis({ value: true, title: "realised tracking error, basis points a year", range: [100, 160] });
     l2.yaxis = axis({ value: true, title: "mean forecast exposure", range: [0, 0.16] });
     l2.legend = legendAt(-0.26);
     plot("f-epb-b", t2, l2);
-    setTable("f-epb", ["Portfolio", "Realised tracking error, bp a year", "Mean forecast exposure", "Forecast exposure per bp", "Tilted index minus optimised", "95% interval", "Holm p-value", "Realised exposure per bp", "Holm p-value, realised"],
-      [["Tilted index", fmt(D.ti.naive.te, 1), fmt(D.ti.naive.obj, 3), fmt(D.ti.naive.epb, 6), "", "", "", fmt(D.ti.naive.rx_epb, 6), ""]].concat(ps.map(function (v) { var q = D.ti.paths[v]; return [pname(v), fmt(q.te, 1), fmt(q.obj, 3), fmt(q.epb, 6), fmt(q.diff, 6, true), fmt(q.lo, 6, true) + " to " + fmt(q.hi, 6, true), fmt(q.holm, 3), fmt(q.rx_epb, 6), fmt(q.rx_holm, 3)]; })));
+    setTable("f-epb", ["Portfolio", "Realised tracking error, bp a year", "Mean forecast exposure", "Forecast exposure per bp", "Factor-tilted index minus optimised", "95% interval", "Holm p-value", "Realised exposure per bp", "Holm p-value, realised"],
+      [["Factor-tilted index", fmt(D.ti.naive.te, 1), fmt(D.ti.naive.obj, 3), fmt(D.ti.naive.epb, 6), "", "", "", fmt(D.ti.naive.rx_epb, 6), ""]].concat(ps.map(function (v) { var q = D.ti.paths[v]; return [pname(v), fmt(q.te, 1), fmt(q.obj, 3), fmt(q.epb, 6), fmt(q.diff, 6, true), fmt(q.lo, 6, true) + " to " + fmt(q.hi, 6, true), fmt(q.holm, 3), fmt(q.rx_epb, 6), fmt(q.rx_holm, 3)]; })));
   }
 
-  // k: the tilted index's multiple by month
+  // k: the factor-tilted index's multiple by month
   function fK() {
     var K = D.k, fx = [], fy = [];
     K.month.forEach(function (m, i) { if (K.floor[i]) { fx.push(m); fy.push(K.k[i]); } });
@@ -714,9 +714,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
     setTable("f-k", ["Month (each July)", "k", "Set at", "Set by"], rows);
   }
 
-  // fatt: the attribution under the factor objective
+  // fatt: the attribution under the factor tilt
   function fAtt() {
-    var ps = D.paths, keys = ["naive"].concat(ps), labels = ["Tilted index"].concat(ps.map(pname)), traces = [];
+    var ps = D.paths, keys = ["naive"].concat(ps), labels = ["Factor-tilted index"].concat(ps.map(pname)), traces = [];
     function q(k) { return k === "naive" ? D.ti.naive : D.ti.paths[k]; }
     D.factors.forEach(function (f, j) {
       traces.push({ y: labels, x: keys.map(function (k) { return q(k).contribution[f]; }), type: "bar", orientation: "h", width: 0.6, name: D.flabel[f], marker: { color: CH.cat[j], line: { color: "#ffffff", width: 1 } }, hovertemplate: "%{y}, " + D.flabel[f] + ": %{x:+.1f} bp a year<extra></extra>" });
@@ -734,17 +734,17 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
   // bud: exposure per basis point at the other budgets
   function budTable() {
-    var h = ['<table class="num"><thead><tr><th>Portfolio</th><th>Budget, bp a year</th><th>Realised tracking error, bp a year</th><th>Forecast exposure per bp</th></tr></thead><tbody>'];
-    h.push('<tr><th scope="row">Tilted index</th><td>none</td><td>' + fmt(D.ti.naive.te, 1) + "</td><td>" + fmt(D.ti.naive.epb, 6) + "</td></tr>");
+    var h = ['<table class="num"><thead><tr><th>Portfolio</th><th>Risk budget, bp a year</th><th>Realised tracking error, bp a year</th><th>Forecast exposure per bp</th></tr></thead><tbody>'];
+    h.push('<tr><th scope="row">Factor-tilted index</th><td>none</td><td>' + fmt(D.ti.naive.te, 1) + "</td><td>" + fmt(D.ti.naive.epb, 6) + "</td></tr>");
     D.bud.forEach(function (r) { h.push('<tr><th scope="row">' + D.plabel[r.path] + "</th><td>" + r.budget + "</td><td>" + fmt(r.te, 1) + "</td><td>" + fmt(r.epb, 6) + "</td></tr>"); });
     h.push("</tbody></table>");
     document.getElementById("table-bud").innerHTML = h.join("");
   }
 
-  function irtT() { irTable(D.nt, "table-irt", "Naive tilt"); }
-  function irfT() { irTable(D.ti, "table-irf", "Tilted index"); }
-  function turnT() { fTurn(D.nt, "f-turn-a", "f-turn-b", "f-turn", "Naive tilt"); }
-  function turnF() { fTurn(D.ti, "f-fturn-a", "f-fturn-b", "f-fturn", "Tilted index"); }
+  function irtT() { irTable(D.nt, "table-irt", "Naive industry tilt"); }
+  function irfT() { irTable(D.ti, "table-irf", "Factor-tilted index"); }
+  function turnT() { fTurn(D.nt, "f-turn-a", "f-turn-b", "f-turn", "Naive industry tilt"); }
+  function turnF() { fTurn(D.ti, "f-fturn-a", "f-fturn-b", "f-fturn", "Factor-tilted index"); }
 
   // rep: the replication beside the paper
   function f11() {
@@ -777,7 +777,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
     l2.legend = legendAt(-0.22);
     plot("f11b", t2, l2);
     var rows = D.rep_sharpe.map(function (p) { var q = D.rep_turn.filter(function (r) { return r.rule === p.rule && r.dataset === p.dataset; })[0]; var row = [D.rulelabel[p.rule], p.dataset, fmt(p.y, 4), fmt(p.x, 4), verdictText(p, "0.03"), "", "", ""]; if (q) { row[5] = fmt(q.y, 2); row[6] = fmt(q.x, 2); row[7] = verdictText(q, "25 per cent"); } return row; });
-    setTable("f11", ["Rule", "Dataset", "Sharpe ratio, this study", "Sharpe ratio, published", "Sharpe ratio tested", "Turnover, this study (times 1/N)", "Turnover, published", "Turnover tested"], rows);
+    setTable("f11", ["Strategy", "Dataset", "Sharpe ratio, this study", "Sharpe ratio, published", "Sharpe ratio tested", "Turnover, this study (times 1/N)", "Turnover, published", "Turnover tested"], rows);
   }
 
   // since: since the paper, one panel per dataset
@@ -804,7 +804,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
     });
     var rows = [];
     D.datasets.forEach(function (d) { D.rules.forEach(function (r) { var pv = D.ext_vs.filter(function (e) { return e.dataset === d && e.rule === r; })[0]; var pcell = ""; if (pv) { pcell = fmt(pv.p, 3); } rows.push([D.rulelabel[r], d, fmt(D.ext_sharpe[paper][d][r], 3), fmt(D.ext_sharpe[recent][d][r], 3), pcell]); }); });
-    setTable("f12", ["Rule", "Dataset", "Sharpe ratio, paper's period", "Sharpe ratio, since the paper", "two-sided p-value against 1/N, since the paper"], rows);
+    setTable("f12", ["Strategy", "Dataset", "Sharpe ratio, paper's period", "Sharpe ratio, since the paper", "two-sided p-value against 1/N, since the paper"], rows);
   }
 
 

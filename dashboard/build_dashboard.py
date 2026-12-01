@@ -322,11 +322,11 @@ def kf_row(label, te, epb, turn, gross, net):
     return {"label": label, "te": te, "epb": epb, "turn": turn, "gross": gross, "net": net}
 
 
-D["kf"] = [{"group": "Under the tilt alone"},
-           kf_row("Naive tilt", plain(NT["naive"]["te"], 1), "", plain(NT["naive"]["turn"], 2), signed(NT["naive"]["gross"], 1), signed(NT["naive"]["net100"], 1)),
+D["kf"] = [{"group": "Under the industry tilt alone"},
+           kf_row("Naive industry tilt", plain(NT["naive"]["te"], 1), "", plain(NT["naive"]["turn"], 2), signed(NT["naive"]["gross"], 1), signed(NT["naive"]["net100"], 1)),
            kf_row("The seven optimised portfolios", P["nt_paths_te"], "", P["nt_paths_turn"], P["nt_paths_gross"], P["nt_paths_net"]),
-           {"group": "Under the factor objective, budget 100 bp a year"},
-           kf_row("Tilted index", plain(TI["naive"]["te"], 1), plain(TI["naive"]["epb"], 6), plain(TI["naive"]["turn"], 2), signed(TI["naive"]["gross"], 1), signed(TI["naive"]["net100"], 1)),
+           {"group": "Under the factor tilt, risk budget 100 bp a year"},
+           kf_row("Factor-tilted index", plain(TI["naive"]["te"], 1), plain(TI["naive"]["epb"], 6), plain(TI["naive"]["turn"], 2), signed(TI["naive"]["gross"], 1), signed(TI["naive"]["net100"], 1)),
            kf_row("The seven optimised portfolios", P["ti_paths_te"], P["ti_paths_epb"], P["ti_paths_turn"], P["ti_paths_gross"], P["ti_paths_net"])]
 
 # --- the exhibits: their sources, their numbers in page order, and the Method view's table (C5, C6, G10) ---
