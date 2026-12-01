@@ -9,7 +9,7 @@ from its content delivery network, so the interactive page needs a connection on
 is computed here from the committed tables and substituted into the template, and the build stops if a table is not
 the file at the current commit, so that the page can only be built from the tables a reader can open at the commit.
 The tables of notebooks 03, 07, 08 and 09 are in results/<vintage>/, and the optimised portfolios' tables, copied
-unchanged from the companion study risk-models-for-index-tracking at commit ddbb75c, in results/<vintage>/source/.
+unchanged from the companion study risk-models-for-index-tracking at commit 5b48342, in results/<vintage>/source/.
 The source lines name no file (the house standard's C6); the Method view's table "Where each exhibit comes from"
 links each exhibit's tables on GitHub, each at the commit that last changed it, and the notebook that writes them at the
 last commit that changed the notebook or the table, so that the link opens the notebook's current text.
@@ -33,7 +33,6 @@ REPO = os.path.dirname(SCRIPT_DIR)
 OUT = os.path.join(SCRIPT_DIR, "index.html")
 GITHUB = "https://github.com/ochofer/optimal-vs-naive-diversification"
 SOURCE_REPO = "https://github.com/ochofer/risk-models-for-index-tracking"
-SOURCE_COMMIT = "ddbb75c46ff0b4622522aa0a0156427a200ac6cb"
 
 
 def git(*args):
@@ -44,7 +43,6 @@ def git(*args):
 
 
 COMMIT = git("rev-parse", "HEAD")
-assert git("rev-parse", SOURCE_COMMIT) == SOURCE_COMMIT
 
 
 def last_change(*relpaths):
@@ -334,8 +332,14 @@ D["kf"] = [{"group": "Under the tilt alone"},
 # --- the exhibits: their sources, their numbers in page order, and the Method view's table (C5, C6, G10) ---
 NB = {"03": "notebooks/03_shrinkage_and_constraints.ipynb", "07": "notebooks/07_extended_sample.ipynb", "08": "notebooks/08_naive_tilt.ipynb",
       "09": "notebooks/09_tilted_index.ipynb"}
-SRC_NB = {"rolling_evaluation": "12_rolling_evaluation.ipynb", "active_returns": "12_rolling_evaluation.ipynb", "attribution_summary": "13_factor_attribution.ipynb",
-          "factor_objective_evaluation": "15_factor_objective_evaluation.ipynb", "factor_objective_attribution": "16_factor_objective_attribution.ipynb"}
+# The companion study's notebook that writes each copied table, at the last commit of that repository up to
+# constants.SOURCE_COMMIT (5b48342) that changed the notebook or the table, read from its history.
+SRC_NB = {"rolling_evaluation": ("05_rolling_evaluation.ipynb", "19237d49767e0fb94fb224e66aa06fc8d70d79a8"),
+          "active_returns": ("05_rolling_evaluation.ipynb", "19237d49767e0fb94fb224e66aa06fc8d70d79a8"),
+          "attribution_summary": ("06_factor_attribution.ipynb", "19237d49767e0fb94fb224e66aa06fc8d70d79a8"),
+          "factor_objective_evaluation": ("12_factor_objective_evaluation.ipynb", "19237d49767e0fb94fb224e66aa06fc8d70d79a8"),
+          "factor_objective_attribution": ("13_factor_objective_attribution.ipynb", "19237d49767e0fb94fb224e66aa06fc8d70d79a8")}
+assert all(re.fullmatch(r"[0-9a-f]{40}", c) for _, c in SRC_NB.values())
 SOURCES = {
     "kf": [f"naive_tilt_measures_{V}.csv", f"tilted_index_measures_{V}.csv", f"source/rolling_evaluation_{V}.csv", f"source/factor_objective_evaluation_{V}.csv"],
     "f1": [f"naive_tilt_paired_tests_{V}.csv"],
@@ -356,11 +360,11 @@ SOURCES = {
 
 
 def writer(name):
-    """The notebook that writes a table: one of this repository's, or, for a copied table, the companion study's at ddbb75c."""
+    """The notebook that writes a table: one of this repository's, or, for a copied table, the companion study's."""
     if name.startswith("source/"):
         stem = re.sub(rf"_{V}\.csv$", "", name[len("source/"):])
-        nb = SRC_NB[stem]
-        return f"<a href=\"{SOURCE_REPO}/blob/{SOURCE_COMMIT}/notebooks/{nb}\">notebook {nb[:2]} of the companion study</a>"
+        nb, commit = SRC_NB[stem]
+        return f"<a href=\"{SOURCE_REPO}/blob/{commit}/notebooks/{nb}\">notebook {nb[:2]} of the companion study</a>"
     if name.startswith(("replication_",)):
         key = "03"
     elif name.startswith("extended_sample_"):
