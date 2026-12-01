@@ -11,7 +11,8 @@ the file at the current commit, so that the page can only be built from the tabl
 The tables of notebooks 03, 07, 08 and 09 are in results/<vintage>/, and the optimised portfolios' tables, copied
 unchanged from the companion study risk-models-for-index-tracking at commit ddbb75c, in results/<vintage>/source/.
 The source lines name no file (the house standard's C6); the Method view's table "Where each exhibit comes from"
-links each exhibit's tables and the notebook that writes them on GitHub, each at the commit that last changed it.
+links each exhibit's tables on GitHub, each at the commit that last changed it, and the notebook that writes them at the
+last commit that changed the notebook or the table, so that the link opens the notebook's current text.
 The figures and tables are numbered here in page order (C5): the template names each exhibit by a key, {{n:key}} is
 its number and {{id:key}} its anchor. The data are embedded with two decimals more than the page displays, so that
 no displayed number is rounded twice.
@@ -46,10 +47,10 @@ COMMIT = git("rev-parse", "HEAD")
 assert git("rev-parse", SOURCE_COMMIT) == SOURCE_COMMIT
 
 
-def last_change(relpath):
-    sha = git("log", "-1", "--format=%H", "--", relpath)
+def last_change(*relpaths):
+    sha = git("log", "-1", "--format=%H", "--", *relpaths)
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
-        sys.exit(f"dashboard/build_dashboard.py: {relpath} has no commit; commit it before building, so that the Method view can link it")
+        sys.exit(f"dashboard/build_dashboard.py: {', '.join(relpaths)} has no commit; commit it before building, so that the Method view can link it")
     return sha
 
 
@@ -368,9 +369,9 @@ def writer(name):
         key = "08"
     else:
         key = "09"
-    # the notebook at the commit that last changed the table, the version that wrote it, so that a later change to the
-    # notebook's text alone does not move the link and a rebuild at any later commit reproduces the page
-    return f"<a href=\"{GITHUB}/blob/{last_change(R + name)}/{NB[key]}\">notebook {key}</a>"
+    # the notebook at the last commit that changed the notebook or the table: the link opens the notebook's current text,
+    # and the table at that commit is the file the page links
+    return f"<a href=\"{GITHUB}/blob/{last_change(R + name, NB[key])}/{NB[key]}\">notebook {key}</a>"
 
 
 for key, files in SOURCES.items():
@@ -414,7 +415,7 @@ def exhibit_table():
                 books.append(w)
         rows.append(f"<tr><th>{LABEL[key]} | {title}</th><td>{files}</td><td>{'<br>'.join(books)}</td></tr>")
     return ("<h2 id=\"sources\">Where each exhibit comes from</h2>\n"
-            "<p class=\"cap\">The committed tables each exhibit is drawn from, each linked on GitHub at the commit that last changed it, and the notebooks that write them, at that same commit. The tables in source/ are copied unchanged from the companion study, and their notebooks are linked in its repository at the commit they were copied from.</p>\n"
+            "<p class=\"cap\">The committed tables each exhibit is drawn from, each linked on GitHub at the commit that last changed it, and the notebooks that write them, each at the last commit that changed the notebook or the table. The tables in source/ are copied unchanged from the companion study, and their notebooks are linked in its repository at the commit they were copied from.</p>\n"
             "<div class=\"tw\"><div class=\"tscroll\"><table class=\"from\"><thead><tr><th>Exhibit</th><th>Committed tables</th><th>Written by</th></tr></thead>\n<tbody>\n"
             + "\n".join(rows) + "\n</tbody></table></div></div>")
 
