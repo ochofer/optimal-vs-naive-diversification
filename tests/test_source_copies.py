@@ -4,7 +4,8 @@ Each copied module is the source file unchanged below its first line, which name
 its SHA-256 below that line is in constants.SOURCE_MODULES. src/bp/source/constants.py holds exactly the names the
 copies read, and no module outside src/bp/source/ reads it. Each copied table's SHA-256 is in constants.SOURCE_TABLES.
 In a checkout that holds the commit, every copy, every value of the source constants and its line number are also
-compared with the file at the commit, read with git; those comparisons are skipped elsewhere.
+compared with the file at the commit, read with git; those comparisons are skipped elsewhere. This repository's history
+does not hold the commit; git fetch, given constants.SOURCE_REPOSITORY and constants.SOURCE_COMMIT, brings it in.
 """
 import ast
 import hashlib

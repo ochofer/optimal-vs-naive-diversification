@@ -1,14 +1,14 @@
-# Copied verbatim from src/bp/benchmark.py at commit ddbb75c of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
-"""The benchmark of the extension: the cap-weighted combination of French's 49 industry portfolios.
+# Copied verbatim from src/bp/benchmark.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+"""The benchmark of this study: the cap-weighted combination of French's 49 industry portfolios.
 
 Each industry portfolio's value-weighted return for a month is the return of the
 firms in the industry, each counted in proportion to its market equity at the
 start of the month. Weighting the 49 industry returns by each industry's total
 market equity at the same time (firm count times average firm size, two blocks of
 the same French file) gives the value-weighted return of all the firms in the 49
-portfolios, which should be close to French's market return. Notebook 08 measures
+portfolios, which should be close to French's market return. Notebook 01 measures
 how close, against the level fixed in constants.CAPW_TE_MAX_ANNUAL, and decides
-whether these weights are the benchmark of notebooks 09 to 13.
+whether these weights are the benchmark of notebooks 02 to 06.
 """
 from __future__ import annotations
 

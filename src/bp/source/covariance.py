@@ -1,5 +1,5 @@
-# Copied verbatim from src/bp/covariance.py at commit ddbb75c of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
-"""Four ways to estimate a covariance matrix from a window of excess returns, and the tests that judge them (notebook 10).
+# Copied verbatim from src/bp/covariance.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+"""Four ways to estimate a covariance matrix from a window of excess returns, and the tests that judge them (notebook 03).
 
 Every estimator takes a window of excess returns (rows are periods, columns are
 assets) and returns an N by N covariance matrix for the period that follows. The
@@ -9,8 +9,8 @@ principal-component model describe it with a small number of common sources of m
 plus each asset's own variance. The tests measure how well each estimate
 forecasts the variance of test portfolios in the next month (the bias
 statistic) and how well the minimum-variance portfolio built from it does
-(the tests of Dom, Howard, Jansen and Lohre, 2025). Notebook 19, added after
-the study's results were known, gives the two structured models back a share of
+(the tests of Dom, Howard, Jansen and Lohre, 2025). Notebook 09 gives the two
+structured models back a share of
 the residual covariance between assets and builds the four daily estimators from
 shorter windows.
 """
@@ -151,7 +151,7 @@ def pca_cov(X: np.ndarray, n_components: int, market: np.ndarray | None = None) 
 def factor_residual_cov(X: np.ndarray, F: np.ndarray) -> np.ndarray:
     """The covariance of the residuals of factor_cov's regression, with factor_cov's denominator T - K - 1, so that its
     diagonal is factor_cov's residual variances and its off-diagonal is the residual covariance between assets that the
-    exact factor model sets to zero (notebook 19)."""
+    exact factor model sets to zero (notebook 09)."""
     X = np.asarray(X, dtype=float)
     F = np.asarray(F, dtype=float)
     T, K = F.shape
@@ -165,7 +165,7 @@ def pca_residual_cov(X: np.ndarray, n_components: int, market: np.ndarray) -> np
     """What pca_cov with the market leaves after its common part: the covariance of the residuals on the market,
     denominator T - 2, less the part its first n_components - 1 principal components describe. Its diagonal is pca_cov's
     own variances before their floor of 1e-12, and its off-diagonal is the residual covariance between assets that the
-    principal-component model sets to zero (notebook 19)."""
+    principal-component model sets to zero (notebook 09)."""
     X = np.asarray(X, dtype=float)
     m = np.asarray(market, dtype=float)
     A = np.column_stack([np.ones(len(m)), m])
@@ -185,7 +185,7 @@ def blended_cov(structured: np.ndarray, residual: np.ndarray, share: float) -> n
     """A structured estimate given back `share` of the residual covariance between assets: the structured estimate plus
     `share` times the off-diagonal part of `residual`, B Sigma_F B' + D + share (S_e - D) for the factor model. At share 0
     it is the structured estimate; at share 1 the factor model's estimate is B Sigma_F B' + S_e, the sample covariance but
-    for the residuals' denominator (notebook 19)."""
+    for the residuals' denominator (notebook 09)."""
     off = np.array(residual, dtype=float, copy=True)
     np.fill_diagonal(off, 0.0)
     return structured + share * off
@@ -283,7 +283,7 @@ def annualised_vol(x: pd.Series | np.ndarray) -> float:
 
 
 # ---------------------------------------------------------------------------
-# The panels and the estimator variants, as notebooks 10 to 12 use them
+# The panels and the estimator variants, as notebooks 03 to 05 use them
 # ---------------------------------------------------------------------------
 
 class Panels:
@@ -324,7 +324,7 @@ DAILY_YEARS = {"daily_3y": C.EXT_COV_DAILY_WINDOW_YEARS, "daily_1y": C.EXT_COV_D
 def estimate(name: str, freq: str, month: pd.Period, P: Panels) -> tuple[np.ndarray, float, int]:
     """One estimator variant for `month`, built on the data before it: the monthly covariance (daily ones scaled by
     DAILY_TO_MONTHLY_SCALE), the shrinkage intensity (nan for the others) and the number of observations in the window.
-    The same dispatch as notebook 10's evaluation loop."""
+    The same dispatch as notebook 03's evaluation loop."""
     if freq == "monthly_120":
         X = monthly_window(P.excess_m, month); F = P.factors_m.loc[X.index]; mk = P.bench_m.loc[X.index]; scale = 1.0
     else:
@@ -347,7 +347,7 @@ def estimate(name: str, freq: str, month: pd.Period, P: Panels) -> tuple[np.ndar
     return S * scale, intensity, len(X)
 
 
-# The five estimator variants of the rolling evaluation (notebook 12): the four estimators on three years of daily
+# The five estimator variants of the rolling evaluation (notebook 05): the four estimators on three years of daily
 # returns and the paper's convention, the sample covariance of 120 monthly returns.
 EVALUATION_VARIANTS = tuple((e, "daily_3y") for e in C.COV_ESTIMATORS) + (("sample", "monthly_120"),)
 # The robust portfolio (constants.ROBUST_VARIANT) is built from all five covariances at once, and RiskMetrics

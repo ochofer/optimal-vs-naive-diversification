@@ -1,4 +1,4 @@
-# Copied verbatim from src/bp/paired.py at commit ddbb75c of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+# Copied verbatim from src/bp/paired.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
 """
 Ledoit and Wolf (2011): inference on the difference of two variances measured
 on the same months, the test Dom, Howard, Jansen and Lohre (2025) apply to
@@ -7,8 +7,7 @@ their portfolios' realised volatilities.
     Ledoit, O. and Wolf, M. (2011). Robust performance hypothesis testing with
     the variance. Wilmott, 2011(55), 86-89.
 
-Added on 18 November 2026, after every recorded run of the study, and
-labelled so wherever it is used. Two paths that share their months and whose
+Two paths that share their months and whose
 active returns move together have a difference far less noisy than either
 figure. The module repeats the
 structure of Signal Evaluation's test of two Sharpe ratios (Ledoit and Wolf
@@ -56,7 +55,7 @@ A row whose interval includes zero says what the comparison could have seen
 only beside the difference at which the interval would exclude zero about four
 times in five: (z* + the standard normal quantile at the power) times the
 standard error, the detectable difference, with the power in constants.py
-(PAIRED_DETECTABLE_POWER, added 18 November 2026). The chance that the interval
+(PAIRED_DETECTABLE_POWER). The chance that the interval
 excludes zero at a given true difference is approximated by the normal
 probability of that difference over the standard error, less z*: a figure from
 the row's own standard error and critical value under a normal approximation,
@@ -66,9 +65,9 @@ The block size, the number of draws, the level and the seed are the study's
 (EVAL_BOOTSTRAP_BLOCK_MONTHS, EVAL_BOOTSTRAP_DRAWS, EVAL_BOOTSTRAP_LEVEL,
 EVAL_BOOTSTRAP_SEED in constants.py); every caller passes them. The block is
 fixed at the bias band's twelve months, where Ledoit and Wolf (2008,
-Algorithm 3.1) calibrate it from the data; notebook 17 reports the rows at
-blocks of 3, 6 and 24 months beside the committed ones (added 19 November
-2026, PAIRED_BLOCK_LENGTHS_FURTHER). The module depends on numpy and the
+Algorithm 3.1) calibrate it from the data; notebook 07 reports the rows at
+blocks of 3, 6 and 24 months beside the committed ones
+(PAIRED_BLOCK_LENGTHS_FURTHER). The module depends on numpy and the
 standard library alone, so that another study can import it unchanged.
 
 References.
@@ -240,7 +239,7 @@ def _bootstrap_statistics(r1, r2, delta_log_hat, delta_sd_hat, scale, block, dra
     daily test uses the results equal the unchunked ones in the recorded environment; a draw computed
     alone need not give the bits it gives among many, because the order in which numpy adds the elements
     of a row can depend on the shape of the array the row sits in, so the test allows 1e-12 at a chunk
-    of one draw. The monthly test is not chunked (added 18 November 2026 for the daily series)."""
+    of one draw. The monthly test is not chunked."""
     t = len(r1)
     idx = circular_block_indices(t, block, draws, rng)
     if chunk is None or chunk >= draws:
@@ -374,12 +373,12 @@ def size_check_daily(pairs: int, days: int, sd: float, rho: float, dof: int, gar
     """The size check on simulated daily pairs with clustered volatility (simulate_garch_pair), otherwise as
     size_check: the share of pairs with equal variances whose p-value falls below 1 - level, the share of
     intervals excluding zero, the counts, each pair's p-value, difference, standard error and critical
-    value (the critical values added 19 November 2026, so that the size table can report their median).
+    value (with the critical values, so that the size table can report their median).
     The pairs are drawn in sequence from one generator and each pair's bootstrap seed is spawned in
     sequence, so the first k pairs of a run of n are the pairs of a run of k (tests/test_daily.py). With
     `workers` above one the tests of the pairs run in that many processes, `batch` pairs at a time, the
-    data still drawn in sequence; each pair's figures are those of the one-process run (added 20
-    November 2026, so that the three runs of 3,000 pairs fit a sitting)."""
+    data still drawn in sequence; each pair's figures are those of the one-process run, so that
+    the three runs of 3,000 pairs fit a sitting."""
     root = np.random.SeedSequence(seed)
     data_seed, boot_seed = root.spawn(2)
     data_rng = np.random.default_rng(data_seed)
@@ -443,8 +442,7 @@ def chance_to_exclude_zero(gain: float, se: float, critical: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-# A standard error from batch means, added on 24 November 2026 after every
-# result of notebooks 17 and 18 was known. The kernel above chooses its
+# A standard error from batch means. The kernel above chooses its
 # bandwidth from the data, 8 to 13 days, and 1 to 5 on the minimum-variance
 # portfolios' rows on the study's daily series, while the variances of two
 # paths can drift apart over months; batch means of a year

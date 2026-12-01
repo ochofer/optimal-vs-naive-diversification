@@ -1,5 +1,5 @@
-# Copied verbatim from src/bp/evaluation.py at commit ddbb75c of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
-"""The rolling evaluation of the extension (notebook 12): one portfolio path per specification, month by month.
+# Copied verbatim from src/bp/evaluation.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+"""The rolling evaluation of the mandate (notebook 05): one portfolio path per specification, month by month.
 
 A path is one variant (a covariance estimator, or the robust portfolio built from all of them) under one
 constraint set. It starts as the index. In every evaluation month the covariance is estimated on the data before
@@ -9,9 +9,9 @@ turnover and the state of the cap are recorded. The measures of a path are compu
 tracking error, forecast tracking error and its calibration, active return gross and net of trading costs,
 turnover and relaxed-cap months, holdings.
 
-Added 18 October 2026 (constants.EVAL_ADDITIONS_DATE): two descriptive figures of a path, the worst cumulative fall
-of the active return and the share of positive months, and a block-bootstrap band on the bias statistic. Version 2,
-module A (notebook 15): the factor path, which each month maximises the targeted exposure under the mandate and a
+Two descriptive figures of a path, the worst cumulative fall
+of the active return and the share of positive months, and a block-bootstrap band on the bias statistic. The factor
+objective (notebook 12): the factor path, which each month maximises the targeted exposure under the mandate and a
 budget on the forecast tracking error, and its measures.
 """
 from __future__ import annotations
@@ -123,7 +123,7 @@ def calibrated_forecast(path: pd.DataFrame, window: int = C.EVAL_CALIBRATION_WIN
 
 
 # ---------------------------------------------------------------------------
-# Added 18 October 2026: two descriptive figures and the block-bootstrap band
+# Two descriptive figures and the block-bootstrap band
 # ---------------------------------------------------------------------------
 
 def worst_cumulative_fall(active: pd.Series) -> dict:
@@ -146,7 +146,7 @@ def worst_cumulative_fall(active: pd.Series) -> dict:
 def rolling_tracking_error(active: pd.DataFrame, window: int = C.EVAL_ROLLING_TE_MONTHS) -> pd.DataFrame:
     """The rolling realised tracking error of every column: the standard deviation (n minus 1) of the monthly
     active return over the `window` months ending in and including each month, times the square root of 12,
-    from the first month with a full window. Added 6 November 2026 (constants.EVAL_ROLLING_ADDITIONS_DATE)."""
+    from the first month with a full window."""
     if window < 2 or window > len(active):
         raise ValueError(f"the window must be between 2 and the number of months, {len(active)}; got {window}")
     return active.rolling(window).std(ddof=1).iloc[window - 1:] * np.sqrt(PERIODS_PER_YEAR)
@@ -194,7 +194,7 @@ def _resampled_bias_statistics(ratio: np.ndarray, block: int, draws: int, rng: n
 
 def bias_statistic_split(active: np.ndarray, forecast_te: np.ndarray, second: np.ndarray, block: int = C.EVAL_BOOTSTRAP_BLOCK_MONTHS,
                          draws: int = C.EVAL_BOOTSTRAP_DRAWS, seed: int = C.EVAL_BOOTSTRAP_SEED, level: float = C.EVAL_BOOTSTRAP_LEVEL) -> dict:
-    """Added 19 November 2026 (constants.PAIRED_ADDITIONS_DATE): the bias statistic on the months before a split and on the
+    """The bias statistic on the months before a split and on the
     months from it (`second` marks the months from the split), each with the band of block_bootstrap_band on its own
     months, the two periods resampled in turn from one generator seeded with `seed` (the first period's band is the one
     block_bootstrap_band gives on those months with the same seed), and the band of the difference, the first period's
@@ -223,12 +223,12 @@ def bias_statistic_split(active: np.ndarray, forecast_te: np.ndarray, second: np
 
 
 # ---------------------------------------------------------------------------
-# Version 2, module A: the factor path (notebook 15)
+# The factor objective: the factor path (notebook 12)
 # ---------------------------------------------------------------------------
 
 def run_factor_path(months, Sigmas, betas: dict, weights: pd.DataFrame, returns: pd.DataFrame, constraints: tuple, s: np.ndarray,
                     budget_annual: float, tilt_mask: np.ndarray, exclude_mask: np.ndarray | None, keep_weights: bool = False) -> pd.DataFrame:
-    """One path of the factor objective, run as `run_path` runs a path of version 1: in every month the optimiser
+    """One path of the factor objective, run as `run_path` runs a path of the mandate: in every month the optimiser
     maximises s' B' (w - b) under the constraints and the budget, with the drifted previous weights as the turnover
     reference, `Sigmas[month]` the month's covariance (a list for the robust variant) and `betas[month]` its N by K
     betas, both estimated before the month. The month in which the budget cannot be met takes the
@@ -273,8 +273,8 @@ def run_factor_path(months, Sigmas, betas: dict, weights: pd.DataFrame, returns:
 
 
 def summarise_factor(path: pd.DataFrame, budget_annual: float, targeted: tuple = C.FO_TARGET_FACTORS) -> dict:
-    """The measures of one factor path: version 1's measures (realised and forecast tracking error, the bias
-    statistic, active return gross and net of costs, turnover, the cap) and module A's (realised over budget, the
+    """The measures of one factor path: the mandate's measures (realised and forecast tracking error, the bias
+    statistic, active return gross and net of costs, turnover, the cap) and the factor objective's (realised over budget, the
     months the budget was not met and the months it binds, the mean active exposure to each targeted factor and
     their sum, the exposure bought per basis point of realised tracking error, the mean absolute gap)."""
     out = summarise(path)

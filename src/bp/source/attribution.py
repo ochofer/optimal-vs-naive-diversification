@@ -1,10 +1,10 @@
-# Copied verbatim from src/bp/attribution.py at commit ddbb75c of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
-"""Factor attribution of a path's active return (notebook 13).
+# Copied verbatim from src/bp/attribution.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+"""Factor attribution of a path's active return (notebook 06).
 
 For each month t of a path: the active weights a_t = w_t - b_t (portfolio minus
 benchmark, one number per industry); the industries' betas B_t to the factors
 (49 by K), estimated on the data before t by the same regression as the factor
-covariance estimator of notebook 10; the active exposures x_t = B_t' a_t, K
+covariance estimator of notebook 03; the active exposures x_t = B_t' a_t, K
 numbers that say how much more or less of each factor the portfolio holds than
 the benchmark; the factor contributions x_{t,k} F_{t,k}, with F_t the factors'
 returns in month t; and the residual, the active return minus the sum of the
@@ -87,8 +87,8 @@ def by_period(att: pd.DataFrame, labels: pd.Series, names: tuple = C.ATTRIBUTION
 def newey_west_se(x, lags: int) -> float:
     """The Newey-West (1987) standard error of the mean of x: the long-run variance of x, its variance plus
     twice its autocovariances to `lags` weighted by 1 - j / (lags + 1), each divided by the number of
-    observations, over the number of observations, under the square root. Added on 24 November 2026, after
-    every result was known: the monthly contributions are serially correlated, and the standard error of
+    observations, over the number of observations, under the square root. The monthly
+    contributions are serially correlated, and the standard error of
     summarise() takes the months as independent."""
     x = np.asarray(x, dtype=float)
     t = len(x)

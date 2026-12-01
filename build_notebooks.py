@@ -1909,7 +1909,7 @@ NB08 = [
 
 **What this notebook does.** An index fund under the mandate holds Coal, Oil and Util at no more than half their benchmark weight and has to put the weight it removes somewhere. Risk-models-for-index-tracking puts it where an optimiser says, using a covariance estimator. This notebook puts it in the simplest place that obeys the tilt, the other 46 industries in proportion to their benchmark weights, and measures what the optimiser's work saves: the naive tilt's realised tracking error beside each of the seven optimised paths, month by month from 1979-07 to 2026-08, with the paired test and Holm's correction across the seven, and the naive tilt's turnover, costs, information ratio, realised beta and attribution beside theirs.
 
-**Where the optimised paths come from.** The seven paths, their monthly active returns and their measures are read from tables of risk-models-for-index-tracking at commit ddbb75c, copied unchanged into `results/202608/source/`, and the code that built them is copied unchanged into `src/bp/source/`, each file with a first line that names its source file and the commit. `tests/test_source_copies.py` checks every copy. Before any figure of the naive tilt is computed, section 1 rebuilds one optimised path from the copied code and requires it to reproduce the recorded tracking error within a band of 0.1 basis point a year.
+**Where the optimised paths come from.** The seven paths, their monthly active returns and their measures are read from tables of risk-models-for-index-tracking at commit 5b48342, copied unchanged into `results/202608/source/`, and the code that built them is copied unchanged into `src/bp/source/`, each file with a first line that names its source file and the commit. `tests/test_source_copies.py` checks every copy. Before any figure of the naive tilt is computed, section 1 rebuilds one optimised path from the copied code and requires it to reproduce the recorded tracking error within a band of 0.1 basis point a year.
 
 The seven optimised paths, by their labels in the copied tables. Each holds the mandate, and is labelled "| C3 tilt only" in the tables below.
 """ + PATHS_TABLE + """
@@ -2123,7 +2123,7 @@ The naive tilt's mean active exposures to value, profitability, investment and m
 
 - The naive tilt is one construction of a tilt with no estimate of risk. Spreading the removed weight in another way, over a chosen set of industries close to the tilted ones for example, would realise a different tracking error, and none is run here.
 - The figures are those of one sample and one vintage, 202608. A later vintage reproduces the comparisons, and not every digit, because French revises history.
-- The optimised paths are read from risk-models-for-index-tracking at commit ddbb75c and one of them is rebuilt here. The others are taken as recorded, and their checks are in that repository.
+- The optimised paths are read from risk-models-for-index-tracking at commit 5b48342 and one of them is rebuilt here. The others are taken as recorded, and their checks are in that repository.
 """),
 ]
 
@@ -2182,7 +2182,7 @@ NB09 = [
 
 **What this notebook does.** Under the factor objective of risk-models-for-index-tracking an optimiser spends a budget of forecast tracking error on exposure to the four targeted factors. The tilted index moves the benchmark in the same direction with no estimate of risk: each industry's weight goes up or down with its score, as far as the mandate's bound on each active weight and the floor at zero allow. This notebook measures what the optimiser's work buys: the tilted index's forecast exposure per basis point of realised tracking error beside each of the seven optimised paths at a budget of 100 basis points a year, month by month from 1979-07 to 2026-08, with a paired block bootstrap and Holm's correction across the seven, and the tilted index's tracking error, turnover, costs, information ratio, realised beta and attribution beside theirs.
 
-**Where the optimised paths come from.** The seven paths, their monthly records and their measures are read from tables of risk-models-for-index-tracking at commit ddbb75c, copied unchanged into `results/202608/source/`, and the code that built them is copied unchanged into `src/bp/source/`, each file with a first line that names its source file and the commit. `tests/test_source_copies.py` checks every copy. Before any figure of the tilted index is computed, section 1 rebuilds one optimised path from the copied code and requires it to reproduce the recorded tracking error within a band of 0.1 basis point a year.
+**Where the optimised paths come from.** The seven paths, their monthly records and their measures are read from tables of risk-models-for-index-tracking at commit 5b48342, copied unchanged into `results/202608/source/`, and the code that built them is copied unchanged into `src/bp/source/`, each file with a first line that names its source file and the commit. `tests/test_source_copies.py` checks every copy. Before any figure of the tilted index is computed, section 1 rebuilds one optimised path from the copied code and requires it to reproduce the recorded tracking error within a band of 0.1 basis point a year.
 
 The seven optimised paths, by their labels in the copied tables. Each holds the mandate at a budget of 100 basis points a year, and is labelled "| 100" in the tables below.
 """ + PATHS_TABLE + """
@@ -2442,7 +2442,7 @@ Over the sample the tilted index earned an active return of +16.4 basis points a
 
 - The tilted index is one way to move the benchmark towards the targeted factors with no estimate of risk. A construction that scaled each industry's active weight by its score, or that capped k industry by industry, would have a different exposure, and none is run here.
 - The figures are those of one sample and one vintage, 202608. A later vintage reproduces the comparisons, and not every digit, because French revises history.
-- The optimised paths are read from risk-models-for-index-tracking at commit ddbb75c and one of them is rebuilt here. The others are taken as recorded, and their checks are in that repository.
+- The optimised paths are read from risk-models-for-index-tracking at commit 5b48342 and one of them is rebuilt here. The others are taken as recorded, and their checks are in that repository.
 """),
 ]
 

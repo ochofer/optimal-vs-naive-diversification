@@ -1,4 +1,4 @@
-# Copied verbatim from src/bp/french_loader.py at commit ddbb75c of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
+# Copied verbatim from src/bp/french_loader.py at commit 5b48342 of github.com/ochofer/risk-models-for-index-tracking; every line below this one is the source file unchanged.
 """
 Ken French data library: download, record, parse.
 
@@ -191,7 +191,7 @@ def load_monthly(key: str, block: int | str = 0, cache_dir: str | Path = "data/f
 
 
 def cut_to_sample_end(frame: pd.DataFrame, end: str | None = None) -> pd.DataFrame:
-    """The frame up to the end of the sample (constants.EXT_SAMPLE_END, fixed 6 November 2026): a monthly block to that
+    """The frame up to the end of the sample (constants.EXT_SAMPLE_END): a monthly block to that
     month, a daily block to the last day of that month, an annual block to that year. A later vintage of French's
     files carries months after the end, which the study does not use; the vintage in the provenance record still says
     which revision of history the months before the end came from. With no end set, the frame is returned as it is."""

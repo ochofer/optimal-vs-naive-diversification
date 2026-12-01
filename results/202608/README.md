@@ -22,16 +22,16 @@ Each file name ends in `_202608.csv`, left out below.
 
 ## The optimised portfolios, read from risk-models-for-index-tracking
 
-The six tables in `source/` are copied unchanged from the repository risk-models-for-index-tracking at commit ddbb75c, where they sit in `results/202608/` under the same names. The comparisons with the two naive portfolios, in notebooks 08 and 09, read the optimised portfolios' figures from them. `constants.SOURCE_TABLES` holds the SHA-256 of each, and `tests/test_source_copies.py` checks it.
+The six tables in `source/` are copied unchanged from the repository risk-models-for-index-tracking at commit 5b48342, where they sit in `results/202608/` under the same names. The comparisons with the two naive portfolios, in notebooks 08 and 09, read the optimised portfolios' figures from them. `constants.SOURCE_TABLES` holds the SHA-256 of each, and `tests/test_source_copies.py` checks it.
 
 | File | Written at that commit by | What it holds |
 |---|---|---|
-| `rolling_evaluation` | `notebooks/12_rolling_evaluation.ipynb` | For every path of the mandate study: realised and forecast tracking error, bias statistic, active return, turnover, holdings and cost |
-| `active_returns` | `notebooks/12_rolling_evaluation.ipynb` | Each path's monthly active return |
-| `attribution_summary` | `notebooks/13_factor_attribution.ipynb` | Each path's mean active exposures and the six factor contributions with their standard errors, the residual and the factor share |
-| `factor_objective_evaluation` | `notebooks/15_factor_objective_evaluation.ipynb` | For each of the nineteen paths with a factor objective: realised and forecast tracking error, active return, turnover, cost, the four targeted exposures and the exposure per basis point of realised tracking error |
-| `factor_objective_monthly` | `notebooks/15_factor_objective_evaluation.ipynb` | Each of those paths month by month: forecast tracking error, active return, turnover, the objective, the six exposures and the holdings |
-| `factor_objective_attribution` | `notebooks/16_factor_objective_attribution.ipynb` | Each path's exposures, the six contributions with their standard errors, the residual, the factor share and the targeted total |
+| `rolling_evaluation` | `notebooks/05_rolling_evaluation.ipynb` | For every path of the mandate study: realised and forecast tracking error, bias statistic, active return, turnover, holdings and cost |
+| `active_returns` | `notebooks/05_rolling_evaluation.ipynb` | Each path's monthly active return |
+| `attribution_summary` | `notebooks/06_factor_attribution.ipynb` | Each path's mean active exposures and the six factor contributions with their standard errors, the residual and the factor share |
+| `factor_objective_evaluation` | `notebooks/12_factor_objective_evaluation.ipynb` | For each of the nineteen paths with a factor objective: realised and forecast tracking error, active return, turnover, cost, the four targeted exposures and the exposure per basis point of realised tracking error |
+| `factor_objective_monthly` | `notebooks/12_factor_objective_evaluation.ipynb` | Each of those paths month by month: forecast tracking error, active return, turnover, the objective, the six exposures and the holdings |
+| `factor_objective_attribution` | `notebooks/13_factor_objective_attribution.ipynb` | Each path's exposures, the six contributions with their standard errors, the residual, the factor share and the targeted total |
 
 ## The naive portfolios under the index mandate
 
