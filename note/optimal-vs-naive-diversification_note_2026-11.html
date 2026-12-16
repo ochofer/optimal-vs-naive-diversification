@@ -45,12 +45,12 @@ table.num td.sub { font-style: italic; padding-top: 4pt; }
 table.num tbody tr:last-child td { border-bottom: 1px solid #000; }
 p.tn { font-size: 8pt; text-align: left; margin: 2pt 0 10pt 0; line-height: 1.3; }
 .termshead { font-size: 8.8pt; margin: 0 0 2pt 0; font-weight: bold; }
-dl.terms { font-size: 8.4pt; line-height: 1.32; margin: 0 0 9pt 0; }
+dl.terms { font-size: 8.4pt; line-height: 1.32; margin: 0 0 12pt 0; text-align: justify; }
 h2, h3 { break-after: avoid; page-break-after: avoid; }
-dl.terms > div { margin: 0 0 1.6pt 0; padding-left: 1.2em; text-indent: -1.2em; }
 dl.terms dt { display: inline; font-weight: bold; }
 dl.terms dt::after { content: ": "; font-weight: normal; }
 dl.terms dd { display: inline; margin: 0; }
+dl.terms dd::after { content: " "; }
 .refs p { font-size: 9.3pt; text-indent: -6mm; padding-left: 6mm; text-align: left; margin-bottom: 3pt; }
 sup { font-size: 70%; }
 @media screen {
@@ -95,47 +95,47 @@ sup { font-size: 70%; }
 
 <p class="termshead">Terms of this study</p>
 <dl class="terms">
-<div><dt>Strategy</dt><dd>one of the ways of setting a portfolio's weights that DeMiguel, Garlappi and Uppal (2009) compare, e.g., 1/N or minimum variance.</dd></div>
-<div><dt>1/N</dt><dd>the strategy that holds every asset at the same weight and rebalances to it each month, also referred to as the equal-weights portfolio.</dd></div>
-<div><dt>Optimising strategy</dt><dd>a strategy that estimates its inputs, e.g., minimum variance.</dd></div>
-<div><dt>Benchmark</dt><dd>the cap-weighted portfolio of the 49 industries that the fund tracks.</dd></div>
-<div><dt>Industry tilt</dt><dd>holding Coal, Oil and Utilities at no more than half their benchmark weight.</dd></div>
-<div><dt>Mandate</dt><dd>the rules the fund's portfolio obeys, set out in Section 2.</dd></div>
-<div><dt>Optimiser</dt><dd>the routine that chooses the portfolio's weights each month from a covariance estimate, within the mandate's rules.</dd></div>
-<div><dt>Optimised portfolio</dt><dd>the portfolio the optimiser holds month by month with one covariance estimator, or the robust portfolio built from five of them, each formed from data before its month. There are seven in each setting.</dd></div>
-<div><dt>Industry tilt alone</dt><dd>the first setting, in which the mandate holds the industry tilt without the two rules the factor tilt adds.</dd></div>
-<div><dt>Bound</dt><dd>the rule that holds each industry outside the industry tilt within 2 percentage points of its benchmark weight.</dd></div>
-<div><dt>Turnover limit</dt><dd>the rule that each optimised portfolio trades at most 2 per cent of the portfolio a month one way.</dd></div>
-<div><dt>Naive industry tilt</dt><dd>the benchmark with Coal, Oil and Utilities held at half their benchmark weight and the removed weight spread over the other 46 industries in proportion to their benchmark weights, rebalanced to that target every month, with no risk model.</dd></div>
-<div><dt>Factor-tilted index</dt><dd>the benchmark under the industry tilt and the exclusions of the factor tilt, with each of the other 44 industries' weights changed by a percentage proportional to the distance of its factor score from their weighted average score, as far as the bound of 2 percentage points on each active weight and a floor of zero allow, rebalanced every month, with no risk model.</dd></div>
-<div><dt>The two naive portfolios</dt><dd>the naive industry tilt and the factor-tilted index together.</dd></div>
-<div><dt>Factor</dt><dd>a return series that moves many assets at once. The six here are the market, size, value, profitability, investment and momentum (Fama and French, 2015; Carhart, 1997).</dd></div>
-<div><dt>Active exposure</dt><dd>the portfolio's exposure to a factor minus the benchmark's.</dd></div>
-<div><dt>Factor score</dt><dd>the sum of an industry's exposures to value, profitability, investment and momentum, the four targeted factors.</dd></div>
-<div><dt>Forecast exposure</dt><dd>the sum of the portfolio's active exposures to value, profitability, investment and momentum as the optimiser computes it: the sum over industries of the active weights times each industry's betas to the four factors, from the three years before the month.</dd></div>
-<div><dt>Risk budget</dt><dd>the largest forecast tracking error the optimiser may take while it makes the forecast exposure as large as it can.</dd></div>
-<div><dt>Factor tilt</dt><dd>the second setting, in which the mandate also excludes tobacco and weapons and holds the portfolio's beta at one, and the optimiser makes the forecast exposure as large as it can within the risk budget.</dd></div>
-<div><dt>Realised exposure</dt><dd>the exposure measured after the fact: the sum of the slopes on the four factors when the portfolio's monthly active returns are regressed on the six factors' monthly returns.</dd></div>
-<div><dt>Exposure per basis point</dt><dd>the mean forecast exposure over the months, or the realised exposure, divided by the realised tracking error in basis points a year.</dd></div>
-<div><dt>Attribution</dt><dd>the split of each month's active return into the contributions of six factors and a residual, the part the factors do not explain.</dd></div>
-<div><dt>Vintage</dt><dd>the version of French's files, named by the CRSP database they were built from.</dd></div>
+<dt>Strategy</dt><dd>one of the ways of setting a portfolio's weights that DeMiguel, Garlappi and Uppal (2009) compare, e.g., 1/N or minimum variance.</dd>
+<dt>1/N</dt><dd>the strategy that holds every asset at the same weight and rebalances to it each month, also referred to as the equal-weights portfolio.</dd>
+<dt>Optimising strategy</dt><dd>a strategy that estimates its inputs, e.g., minimum variance.</dd>
+<dt>Benchmark</dt><dd>the cap-weighted portfolio of the 49 industries that the fund tracks.</dd>
+<dt>Industry tilt</dt><dd>holding Coal, Oil and Utilities at no more than half their benchmark weight.</dd>
+<dt>Mandate</dt><dd>the rules the fund's portfolio obeys, set out in Section 2.</dd>
+<dt>Optimiser</dt><dd>the routine that chooses the portfolio's weights each month from a covariance estimate, within the mandate's rules.</dd>
+<dt>Optimised portfolio</dt><dd>the portfolio the optimiser holds month by month with one covariance estimator, or the robust portfolio built from five of them, each formed from data before its month. There are seven in each setting.</dd>
+<dt>Industry tilt alone</dt><dd>the first setting, in which the mandate holds the industry tilt without the two rules the factor tilt adds.</dd>
+<dt>Bound</dt><dd>the rule that holds each industry outside the industry tilt within 2 percentage points of its benchmark weight.</dd>
+<dt>Turnover limit</dt><dd>the rule that each optimised portfolio trades at most 2 per cent of the portfolio a month one way.</dd>
+<dt>Naive industry tilt</dt><dd>the benchmark with Coal, Oil and Utilities held at half their benchmark weight and the removed weight spread over the other 46 industries in proportion to their benchmark weights, rebalanced to that target every month, with no risk model.</dd>
+<dt>Factor-tilted index</dt><dd>the benchmark under the industry tilt and the exclusions of the factor tilt, with each of the other 44 industries' weights changed by a percentage proportional to the distance of its factor score from their weighted average score, as far as the bound of 2 percentage points on each active weight and a floor of zero allow, rebalanced every month, with no risk model.</dd>
+<dt>The two naive portfolios</dt><dd>the naive industry tilt and the factor-tilted index together.</dd>
+<dt>Factor</dt><dd>a return series that moves many assets at once. The six here are the market, size, value, profitability, investment and momentum (Fama and French, 2015; Carhart, 1997).</dd>
+<dt>Active exposure</dt><dd>the portfolio's exposure to a factor minus the benchmark's.</dd>
+<dt>Factor score</dt><dd>the sum of an industry's exposures to value, profitability, investment and momentum, the four targeted factors.</dd>
+<dt>Forecast exposure</dt><dd>the sum of the portfolio's active exposures to value, profitability, investment and momentum as the optimiser computes it: the sum over industries of the active weights times each industry's betas to the four factors, from the three years before the month.</dd>
+<dt>Risk budget</dt><dd>the largest forecast tracking error the optimiser may take while it makes the forecast exposure as large as it can.</dd>
+<dt>Factor tilt</dt><dd>the second setting, in which the mandate also excludes tobacco and weapons and holds the portfolio's beta at one, and the optimiser makes the forecast exposure as large as it can within the risk budget.</dd>
+<dt>Realised exposure</dt><dd>the exposure measured after the fact: the sum of the slopes on the four factors when the portfolio's monthly active returns are regressed on the six factors' monthly returns.</dd>
+<dt>Exposure per basis point</dt><dd>the mean forecast exposure over the months, or the realised exposure, divided by the realised tracking error in basis points a year.</dd>
+<dt>Attribution</dt><dd>the split of each month's active return into the contributions of six factors and a residual, the part the factors do not explain.</dd>
+<dt>Vintage</dt><dd>the version of French's files, named by the CRSP database they were built from.</dd>
 </dl>
 <p class="termshead">Standard terms</p>
 <dl class="terms">
-<div><dt>Excess return</dt><dd>a return minus the one-month Treasury bill rate.</dd></div>
-<div><dt>Sharpe ratio</dt><dd>the mean monthly excess return divided by its standard deviation.</dd></div>
-<div><dt>Turnover</dt><dd>the sum of the absolute weight changes at a rebalance. One-way turnover is half of it, the share of the portfolio sold.</dd></div>
-<div><dt>Rolling estimation window</dt><dd>the months of returns a strategy sees when it forms its weights, 120 in the paper, moved forward one month at each rebalance.</dd></div>
-<div><dt>Jobson-Korkie test</dt><dd>the test of whether two Sharpe ratios differ, with Memmel's correction, as the paper uses it.</dd></div>
-<div><dt>Active weight</dt><dd>the portfolio's weight in an industry minus the benchmark's.</dd></div>
-<div><dt>Active return</dt><dd>the portfolio's return minus the benchmark's.</dd></div>
-<div><dt>Tracking error</dt><dd>the standard deviation of the monthly active return, times the square root of 12. It is forecast before the month and realised after it.</dd></div>
-<div><dt>Basis point</dt><dd>a hundredth of a percentage point.</dd></div>
-<div><dt>Covariance estimate</dt><dd>the table of the variances and covariances of the industries' returns, from which the optimiser forecasts tracking error.</dd></div>
-<div><dt>Information ratio</dt><dd>the active return per year divided by the realised tracking error.</dd></div>
-<div><dt>Paired variance test</dt><dd>the test of Ledoit and Wolf (2011) of whether two portfolios, measured on the same months, have the same tracking error.</dd></div>
-<div><dt>Block bootstrap</dt><dd>resampling the months in blocks of twelve consecutive months, so that each resample keeps the months of a block together.</dd></div>
-<div><dt>Holm's correction</dt><dd>an adjustment of p-values for the number of comparisons read together (Holm, 1979).</dd></div>
+<dt>Excess return</dt><dd>a return minus the one-month Treasury bill rate.</dd>
+<dt>Sharpe ratio</dt><dd>the mean monthly excess return divided by its standard deviation.</dd>
+<dt>Turnover</dt><dd>the sum of the absolute weight changes at a rebalance. One-way turnover is half of it, the share of the portfolio sold.</dd>
+<dt>Rolling estimation window</dt><dd>the months of returns a strategy sees when it forms its weights, 120 in the paper, moved forward one month at each rebalance.</dd>
+<dt>Jobson-Korkie test</dt><dd>the test of whether two Sharpe ratios differ, with Memmel's correction, as the paper uses it.</dd>
+<dt>Active weight</dt><dd>the portfolio's weight in an industry minus the benchmark's.</dd>
+<dt>Active return</dt><dd>the portfolio's return minus the benchmark's.</dd>
+<dt>Tracking error</dt><dd>the standard deviation of the monthly active return, times the square root of 12. It is forecast before the month and realised after it.</dd>
+<dt>Basis point</dt><dd>a hundredth of a percentage point.</dd>
+<dt>Covariance estimate</dt><dd>the table of the variances and covariances of the industries' returns, from which the optimiser forecasts tracking error.</dd>
+<dt>Information ratio</dt><dd>the active return per year divided by the realised tracking error.</dd>
+<dt>Paired variance test</dt><dd>the test of Ledoit and Wolf (2011) of whether two portfolios, measured on the same months, have the same tracking error.</dd>
+<dt>Block bootstrap</dt><dd>resampling the months in blocks of twelve consecutive months, so that each resample keeps the months of a block together.</dd>
+<dt>Holm's correction</dt><dd>an adjustment of p-values for the number of comparisons read together (Holm, 1979).</dd>
 </dl>
 
 <h2>1. Introduction</h2>
