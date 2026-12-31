@@ -207,14 +207,10 @@ def build():
     assert (rxp["Holm p-value"] >= 0.05).all()               # the text: no difference in realised exposure is significant
     assert abs(rxi["forecast exposure per bp"] - meas2["exposure per bp of realised TE"]) < 5e-9   # the tables print 8 to 10 decimals
     assert (abs(rxp["forecast exposure per bp"] - paths2["exposure per bp of realised TE"]) < 5e-9).all()
-    P["ti_rratio_lo"], P["ti_rratio_hi"] = f(rxp["realised multiple of the tilted index"].min(), 1), f(rxp["realised multiple of the tilted index"].max(), 1)
-    P["ti_rratio2_lo"], P["ti_rratio2_hi"] = f(rxp["realised multiple of the tilted index"].min(), 2), f(rxp["realised multiple of the tilted index"].max(), 2)
-    P["ti_rx_frac"] = rng(rxp["realised over forecast"], 2)
-    P["ti_rx_index"] = f(rxi["realised over forecast"], 1)
     P["ti_rx_epb"] = f(rxi["realised exposure per bp"], 6)
     own = read("tilted_index_realised_exposure_interval_202608.csv").iloc[0]
     assert abs(own["realised exposure per bp"] - rxi["realised exposure per bp"]) < 1e-9
-    assert own["lower"] < 0 < own["upper"] and own["p-value"] >= 0.05   # the text: not statistically significant, no useful bound on the multiple
+    assert own["lower"] < 0 < own["upper"] and own["p-value"] >= 0.05   # the text: not statistically significant
     P["ti_rx_own_lo"], P["ti_rx_own_hi"] = f(own["lower"], 6), f(own["upper"], 6)
     P["ti_rx_holm"] = rng(rxp["Holm p-value"], 3) if rxp["Holm p-value"].round(3).nunique() > 1 else f(rxp["Holm p-value"].iloc[0], 3)
     P["fp_targ"] = rng(1e4 * foa.loc[fl, "targeted total (per year)"], 1, sign=True)

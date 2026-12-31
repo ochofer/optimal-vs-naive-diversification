@@ -208,7 +208,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <p class="ch-over">Investment research</p>
 <h1>Optimal versus naive diversification: the results</h1>
 <p class="ch-lead">A replication of DeMiguel, Garlappi and Uppal (2009), then their question under an index mandate on Kenneth R. French's 49 industries: whether an optimiser with a covariance estimate does better than a naive portfolio that meets the same rules without one. The portfolios are simulated, and every figure is drawn from the tables committed in the repository.</p>
-<div class="ch-meta"><span>Simulated on Kenneth R. French's data, vintage 202608</span><span>Last build: 1 December 2026</span></div>
+<div class="ch-meta"><span>Simulated on Kenneth R. French's data, vintage 202608</span><span>Last build: 31 December 2026</span></div>
 <div class="ch-docs"><a href="../note/optimal-vs-naive-diversification_note_2026-11.pdf">Note (PDF)</a><a href="https://github.com/ochofer/optimal-vs-naive-diversification">Code on GitHub</a></div>
 </div></section>
 <nav class="tabs" aria-label="Views"><div class="wrap">
@@ -221,8 +221,8 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <div class="ch-top">
 <div>
 <div class="ch-kpis">
-<div class="ch-kpi"><div class="ch-kpi__label">Tracking error, naive industry tilt above the optimiser</div><div class="ch-kpi__value">15 to 26</div><div class="ch-kpi__ref">bp a year, against each of the seven optimised portfolios, each difference statistically significant at the 5 per cent level after Holm's correction</div></div>
-<div class="ch-kpi"><div class="ch-kpi__label">Forecast factor exposure per basis point, optimiser over factor-tilted index</div><div class="ch-kpi__value">4.5 to 5.3</div><div class="ch-kpi__ref">times, at a risk budget of 100 bp a year, each difference statistically significant at the 5 per cent level after Holm's correction. Realised: 1.1 to 1.5 times, none statistically significant</div></div>
+<div class="ch-kpi"><div class="ch-kpi__label">Tracking error, naive industry tilt above the optimiser</div><div class="ch-kpi__value">15 to 26</div><div class="ch-kpi__ref">bp a year, against each of the seven optimised portfolios, each difference statistically significant at the 5 per cent level on the paired variance test after Holm's correction</div></div>
+<div class="ch-kpi"><div class="ch-kpi__label">Forecast factor exposure per basis point, optimiser over factor-tilted index</div><div class="ch-kpi__value">4.5 to 5.3</div><div class="ch-kpi__ref">times, at a risk budget of 100 bp a year, each difference statistically significant at the 5 per cent level on a paired block bootstrap after Holm's correction. Realised: no difference detected at that level</div></div>
 <div class="ch-kpi"><div class="ch-kpi__label">One-way turnover, naive industry tilt</div><div class="ch-kpi__value">0.42</div><div class="ch-kpi__ref">per cent a month, against 0.81 to 1.50 for the optimised portfolios. The factor-tilted index trades 0.77 against 1.78 to 2.00</div></div>
 <div class="ch-kpi"><div class="ch-kpi__label">Replication</div><div class="ch-kpi__value">29 of 30</div><div class="ch-kpi__ref">Sharpe ratios tested within 0.03 of the published values, and all 26 turnover figures of the strategies that trade within 25 per cent</div></div>
 </div>
@@ -232,9 +232,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The optimiser against a factor-tilted index</span></a>
 </nav>
 <ul class="kp">
-<li>With Coal, Oil and Utilities held at half their benchmark weight, the naive industry tilt realises 105.6 basis points a year of tracking error and the seven optimised portfolios 79.7 to 90.9. The naive industry tilt's is 14.7 to 25.9 basis points higher than each, each difference statistically significant at the 5 per cent level on a paired test after Holm's correction across the seven.</li>
-<li>Spending a risk budget of 100 basis points a year of forecast tracking error on value, profitability, investment and momentum, the optimiser's forecast factor exposure per basis point of realised tracking error is 0.000824 to 0.000979, the exposure its own estimates give, and the factor-tilted index's 0.000185, at tracking errors of the same size. Each difference is statistically significant at the 5 per cent level after Holm's correction. Measured on the returns, the optimiser's realised exposure per basis point is 1.06 to 1.48 times the factor-tilted index's, and no difference is statistically significant. The factor-tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level, so the data put no useful bound on the multiple.</li>
-<li>Both naive portfolios earned more active return over the sample: before costs the naive industry tilt +13.5 basis points a year against +1.8 to +6.9, and the factor-tilted index +16.4 against +2.3 to +15.5. On a paired test of the information ratios, no difference is statistically significant at the 5 per cent level after Holm's correction, before or after costs. The gap has two sources. The first is the spread between the other industries' return and that of the three tilted ones, which the naive industry tilt holds and the optimised portfolios partly hedge. The second, after costs, is the naive portfolios' lower turnover.</li>
+<li>With Coal, Oil and Utilities held at half their benchmark weight, the naive industry tilt realises 105.6 basis points a year of tracking error and the seven optimised portfolios 79.7 to 90.9. The naive industry tilt's is 14.7 to 25.9 basis points higher than each, each difference statistically significant at the 5 per cent level on the paired variance test of Ledoit and Wolf (2011) after Holm's correction across the seven, and each 95 per cent interval excludes differences below 5.5 to 17.4 basis points a year.</li>
+<li>Spending a risk budget of 100 basis points a year of forecast tracking error on value, profitability, investment and momentum, the optimiser's forecast factor exposure per basis point of realised tracking error is 0.000824 to 0.000979, the exposure its own estimates give, and the factor-tilted index's 0.000185, at a realised tracking error of 119.3 basis points a year, inside the optimised portfolios' 115.6 to 150.1. Each difference is statistically significant at the 5 per cent level on a paired block bootstrap after Holm's correction. Measured on the returns, no difference in realised exposure per basis point is detected between the optimised portfolios and the factor-tilted index at that level. The factor-tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level on the same bootstrap.</li>
+<li>Before costs the naive industry tilt's active return is +13.5 basis points a year and the optimised portfolios' +1.8 to +6.9, and the factor-tilted index's +16.4 and theirs +2.3 to +15.5; the study runs no test of these differences. On a paired test of the information ratios, no difference is detected at the 5 per cent level after Holm's correction, before or after costs. Month by month, the naive industry tilt's active return is the weight removed from the three tilted industries times the spread between the other industries' return and theirs, a spread whose mean is not statistically significant at the 5 per cent level (t = 0.55, months taken as independent).</li>
 <li>The replication matches the paper: 29 of the 30 Sharpe ratios tested are within 0.03 of the published values, and all 26 turnover figures of the strategies that trade are within 25 per cent. In the 261 months since the paper, no optimising strategy's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test.</li>
 </ul>
 </div>
@@ -264,7 +264,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="f1" data-kind="figure" id="figure-1">
 <h2>Figure 1 | Realised tracking error under the industry tilt alone, the naive industry tilt beside each optimised portfolio, July 1979 to August 2026</h2>
 <p class="cap">Each optimised portfolio's realised tracking error (filled) beside the naive industry tilt's (hollow), in basis points a year, one row per optimised portfolio.</p>
-<p class="text">The naive industry tilt realises 105.6 basis points a year in every row. The optimised portfolios realise 79.7 to 90.9, so the optimiser lowers the tracking error by 14.7 to 25.9 basis points a year, the most with RiskMetrics and the least with the sample covariance of 120 monthly returns.</p>
+<p class="text">The naive industry tilt realises 105.6 basis points a year in every row. The optimised portfolios realise 79.7 to 90.9, and the naive industry tilt's tracking error is 14.7 to 25.9 basis points a year higher than each, each difference statistically significant at the 5 per cent level on the paired variance test after Holm's correction.</p>
 <div id="f1" class="chart short"></div>
 <button type="button" class="tbtn" data-table="f1" aria-pressed="false">Table</button><div class="tbl tw" id="t-f1" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees.</p>
@@ -297,7 +297,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="since" data-kind="figure" id="figure-3">
 <h2>Figure 3 | Sharpe ratios in the paper's period and since, by dataset, to August 2026</h2>
 <p class="cap">Each strategy's Sharpe ratio in the paper's period (grey) and in the 261 months since (December 2004 to August 2026, navy), one panel per dataset, and the dotted line is 1/N in the new period.</p>
-<p class="text">In the 261 months since the paper, no optimising strategy's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test, on any of the four datasets. The one Sharpe ratio above 1/N's at that level is the value-weighted market's on MKT/SMB/HML, which is not an optimising strategy, and the five below it are minimum-variance strategies. Their weights load on the size and value factors, whose returns were small or negative over these years.</p>
+<p class="text">In the 261 months since the paper, no optimising strategy's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test, on any of the four datasets. The one Sharpe ratio above 1/N's at that level is the value-weighted market's on MKT/SMB/HML, which is not an optimising strategy, and the five below it are minimum-variance strategies. Their weights load on the size and value factors.</p>
 <div class="panels" id="f12"></div>
 <button type="button" class="tbtn" data-table="f12" aria-pressed="false">Table</button><div class="tbl tw" id="t-f12" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing with a 120-month rolling estimation window. Before costs.</p>
@@ -327,7 +327,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="cum" data-kind="figure" id="figure-5">
 <h2>Figure 5 | Cumulative active return under the industry tilt alone, July 1979 to August 2026</h2>
 <p class="cap">The running sum of the monthly active returns, in per cent, the naive industry tilt (orange) and the seven optimised portfolios (grey).</p>
-<p class="text">The naive industry tilt's line swings more widely than the optimised portfolios', which is what its higher tracking error measures, and over the whole sample it ends higher, at +6.39 per cent against +0.83 to +3.26. Month by month, its active return is the weight removed from Coal, Oil and Utilities times the spread between the other industries' return and theirs, a spread that averaged +1.22 per cent a year with a standard deviation of 15.28 per cent a year, so where the line ends is a property of this period. On a paired test, no difference in information ratio is statistically significant at the 5 per cent level after Holm's correction.</p>
+<p class="text">The naive industry tilt's line swings more widely than the optimised portfolios', which is what its higher tracking error measures, each difference in tracking error statistically significant at the 5 per cent level on the paired variance test after Holm's correction. Over the whole sample its line ends at +6.39 per cent and theirs at +0.83 to +3.26; the study runs no test of that difference. Month by month, its active return is the weight removed from Coal, Oil and Utilities times the spread between the other industries' return and theirs, a spread whose mean, +1.22 per cent a year with a standard deviation of 15.28 per cent a year, is not statistically significant at the 5 per cent level (t = 0.55, months taken as independent), so where the line ends is a property of this period. On a paired test of the information ratios, no difference is detected at the 5 per cent level after Holm's correction.</p>
 <div id="f-cum" class="chart"></div>
 <button type="button" class="tbtn" data-table="f-cum" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-cum" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees.</p>
@@ -347,7 +347,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="turn" data-kind="figure" id="figure-7">
 <h2>Figure 7 | Turnover and active return under the industry tilt alone, before and after trading costs, July 1979 to August 2026</h2>
 <p class="cap">First panel: mean one-way turnover, per cent a month. Second panel: active return before costs (hollow) and after a cost of 100 basis points per unit of one-way turnover (filled), basis points a year.</p>
-<p class="text">The naive industry tilt trades 0.42 per cent of the portfolio a month against 0.81 to 1.50 for the optimised portfolios, and it exceeds the turnover limit of 2 per cent in 28 of the 566 months. After costs its active return is +8.5 basis points a year against −14.0 to −2.8, a gap wider than before costs because it trades less.</p>
+<p class="text">The naive industry tilt trades 0.42 per cent of the portfolio a month against 0.81 to 1.50 for the optimised portfolios, and it exceeds the turnover limit of 2 per cent in 28 of the 566 months. After costs its active return is +8.5 basis points a year and theirs −14.0 to −2.8; the study runs no test of the differences in active return.</p>
 <div class="panels">
 <div class="panel"><h4>One-way turnover, per cent a month</h4><div id="f-turn-a" class="chart short"></div></div>
 <div class="panel"><h4>Active return, basis points a year</h4><div id="f-turn-b" class="chart short"></div></div>
@@ -378,7 +378,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="epb" data-kind="figure" id="figure-8">
 <h2>Figure 8 | Forecast and realised factor exposure, the factor-tilted index beside each optimised portfolio, July 1979 to August 2026</h2>
 <p class="cap">First panel: exposure per basis point of realised tracking error, the forecast exposure in the upper bar of each pair and the realised exposure in the teal bar below it, each divided by the realised tracking error in basis points a year. Second panel: the mean forecast exposure against the realised tracking error. The factor-tilted index is orange, the optimised portfolios navy.</p>
-<p class="text">The factor-tilted index's forecast exposure per basis point is 0.000185 and the optimised portfolios' 0.000824 to 0.000979, 4.5 to 5.3 times as much. Each difference is statistically significant at the 5 per cent level on a paired block bootstrap after Holm's correction across the seven, with adjusted p-values of 0.007. The factor-tilted index's tracking error, 119.3 basis points a year, lies inside the optimised portfolios' range of 115.6 to 150.1, so the two are compared at tracking errors of the same size. Measured on the returns, the optimised portfolios realise 0.40 to 0.56 of their forecast exposure and the factor-tilted index 1.9 times its own. Their realised exposure per basis point is 1.06 to 1.48 times the factor-tilted index's 0.000351, and no difference is statistically significant at the 5 per cent level after Holm's correction. The factor-tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level, so the data put no useful bound on the multiple.</p>
+<p class="text">The factor-tilted index's forecast exposure per basis point is 0.000185 and the optimised portfolios' 0.000824 to 0.000979, 4.5 to 5.3 times as much. Each difference is statistically significant at the 5 per cent level on a paired block bootstrap after Holm's correction across the seven, with adjusted p-values of 0.007, and each 95 per cent interval lies at least 0.00041 per basis point below zero. The factor-tilted index's tracking error, 119.3 basis points a year, lies inside the optimised portfolios' range of 115.6 to 150.1; the study runs no test of the differences in tracking error under the factor tilt. Measured on the returns, the optimised portfolios' realised exposure is 0.044 to 0.078 and their mean forecast exposure 0.095 to 0.140, and the factor-tilted index's 0.042 and 0.022; the study runs no test of these differences. On realised exposure per basis point no difference between the optimised portfolios and the factor-tilted index is detected at the 5 per cent level after Holm's correction. The factor-tilted index's own realised exposure per basis point is not statistically significant at the 5 per cent level.</p>
 <div class="panels">
 <div class="panel"><h4>Forecast and realised exposure per basis point</h4><div id="f-epb-a" class="chart short"></div></div>
 <div class="panel"><h4>Forecast exposure against tracking error</h4><div id="f-epb-b" class="chart short"></div></div>
@@ -401,7 +401,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="fatt" data-kind="figure" id="figure-10">
 <h2>Figure 10 | Where the active return came from under the factor tilt, July 1979 to August 2026</h2>
 <p class="cap">Each portfolio's active return split into six factor contributions and a residual, basis points a year, with the active return marked.</p>
-<p class="text">For the optimised portfolios the six factors contributed +30.7 to +47.3 basis points a year and the residual, the part the factors do not explain, −28.4 to −37.4, which cancelled most of it. For the factor-tilted index the factors contributed +17.9 and the residual −1.4.</p>
+<p class="text">For the optimised portfolios the six factors contributed +30.7 to +47.3 basis points a year and the residual, the part the factors do not explain, −28.4 to −37.4. For the factor-tilted index the factors contributed +17.9 and the residual −1.4. The standard errors, with the months taken as independent, are in the note's attribution table, and the study runs no test of the differences between the residuals.</p>
 <div id="f-fatt" class="chart"></div>
 <button type="button" class="tbtn" data-table="f-fatt" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-fatt" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees. A contribution is the active exposure to a factor times the factor's return in the month.</p>
@@ -411,7 +411,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="fturn" data-kind="figure" id="figure-11">
 <h2>Figure 11 | Turnover and active return under the factor tilt, before and after trading costs, July 1979 to August 2026</h2>
 <p class="cap">First panel: mean one-way turnover, per cent a month. Second panel: active return before costs (hollow) and after a cost of 100 basis points per unit of one-way turnover (filled), basis points a year.</p>
-<p class="text">The factor-tilted index trades 0.77 per cent of the portfolio a month against 1.78 to 2.00 for the optimised portfolios. Before costs it earned +16.4 basis points a year against +2.3 to +15.5, and after costs +7.2 against −20.0 to −5.9. On a paired test, no difference in information ratio is statistically significant at the 5 per cent level, at any cost.</p>
+<p class="text">The factor-tilted index trades 0.77 per cent of the portfolio a month against 1.78 to 2.00 for the optimised portfolios. Before costs its active return is +16.4 basis points a year and theirs +2.3 to +15.5, and after costs +7.2 and −20.0 to −5.9; the study runs no test of the differences in active return. On a paired test of the information ratios, no difference is detected at the 5 per cent level, at any cost.</p>
 <div class="panels">
 <div class="panel"><h4>One-way turnover, per cent a month</h4><div id="f-fturn-a" class="chart short"></div></div>
 <div class="panel"><h4>Active return, basis points a year</h4><div id="f-fturn-b" class="chart short"></div></div>
@@ -433,7 +433,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <h2 id="table-4">Table 4 | Forecast exposure per basis point at risk budgets of 75 and 150 basis points, July 1979 to August 2026</h2>
 <p class="cap">The optimised portfolios of the five estimators other than RiskMetrics, the only ones run at the two other risk budgets, beside the factor-tilted index.</p>
 <div class="tw"><div class="tscroll" id="table-bud"></div></div>
-<p class="basis">Simulated. At both risk budgets every optimised portfolio has more forecast exposure per basis point than the factor-tilted index.</p>
+<p class="basis">Simulated. No test against the factor-tilted index is run at these risk budgets.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, July 1979 to August 2026, US industries, USD.</p>
 </div>
 </section>
@@ -532,7 +532,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <footer class="ch-foot"><div>
 <p>Every figure on this page is a simulation on Kenneth R. French's portfolios, gross of fees unless a trading cost is stated, and none is a record.</p>
 <p>Built by dashboard/build_dashboard.py from the tables in results/202608/, written by notebooks 03, 07, 08 and 09 on vintage 202608 of French's files, and from the tables of the companion study copied into results/202608/source/, and rebuilt whenever a notebook is rerun, from the tables committed with it. Every figure has a table under it. Charts drawn with Plotly 2.35.2.</p>
-<p>Carlo Hofer &middot; Data: Kenneth R. French Data Library &middot; <a href="https://github.com/ochofer/optimal-vs-naive-diversification">Code on GitHub</a> &middot; Last build: 1 December 2026</p>
+<p>Carlo Hofer &middot; Data: Kenneth R. French Data Library &middot; <a href="https://github.com/ochofer/optimal-vs-naive-diversification">Code on GitHub</a> &middot; Last build: 31 December 2026</p>
 </div></footer>
 
 <script>
